@@ -1,0 +1,40 @@
+---
+import Rich from './Rich.astro';
+import { href, type Faq, type HelpSection } from '../lib/data';
+
+interface Props {
+  section: HelpSection;
+  faq: Faq;
+  /** The copy in the FAQs, which links back to the mod it's from */
+  top?: boolean;
+}
+const { section, faq, top } = Astro.props;
+const link = `${section.key}/${faq.id}`;
+const links = [...(faq.links ?? []), ...(top ? [{ label: `More from ${section.name}`, url: `help/#${section.key}` }] : [])];
+---
+<details class="q" id={top ? undefined : link} data-link={link}>
+  <summary><span>{top && <span class="q__mod hud">{section.name}</span>}{faq.q}</span><span class="q__sign" aria-hidden="true"></span></summary>
+  <Rich text={faq.a} />
+  {links.length > 0 && <p class="q__links">{links.map((l) => <a href={l.url.startsWith('http') ? l.url : href(l.url)}>{l.label}</a>)}</p>}
+  <p class="tags">{faq.tags.map((t) => <span>{t}</span>)}</p>
+</details>
+
+<style>
+  .q { background: var(--panel); scroll-margin-top: 20px; }
+  .q:target { box-shadow: inset 4px 0 var(--yellow); }
+  .q summary { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 12px 18px; font-weight: 700; font-size: 16px; cursor: pointer; list-style: none; }
+  .q summary::-webkit-details-marker { display: none; }
+  .q summary:hover { background: #222; }
+  .q__mod { display: block; margin-bottom: 2px; font-size: 13px; text-transform: uppercase; color: var(--yellow); }
+  .q__sign { flex: none; position: relative; width: 26px; height: 26px; margin-left: auto; background: #2e2e2e; }
+  .q__sign::before, .q__sign::after { content: ''; position: absolute; left: 7px; right: 7px; top: 12px; height: 2px; background: #fff; }
+  .q__sign::after { transform: rotate(90deg); transition: transform 0.2s var(--ease); }
+  .q[open] .q__sign { background: var(--yellow); }
+  .q[open] .q__sign::before, .q[open] .q__sign::after { background: var(--ink); }
+  .q[open] .q__sign::after { transform: rotate(0deg); }
+  .q > :global(p) { max-width: 720px; padding: 0 18px 12px; font-size: 15px; line-height: 1.6; color: #dadada; }
+  .q > .tags { padding-bottom: 18px; }
+  .q__links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .q__links a { color: var(--yellow); font-weight: 700; }
+  .q .tags > span { text-transform: uppercase; font-family: var(--hud); letter-spacing: 0.12em; }
+</style>

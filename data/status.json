@@ -1,0 +1,162 @@
+{
+  "alert": {
+    "mode": "auto",
+    "home": "yellow",
+    "threshold": 1,
+    "head": "HOLD OFF ON UPDATING",
+    "body": "A new patch just dropped. Script mods might act up until I've checked them, so hold off on updating the game if you can. Anything marked broken is confirmed and a fix is on the way.",
+    "updated": "2026-12-18"
+  },
+  "breaking": [],
+  "game": {
+    "version": "2.51",
+    "date": "2026-12-04",
+    "checked": true
+  },
+  "kind": {
+    "8105": "script",
+    "8144": "script",
+    "9209": "script",
+    "12490": "script",
+    "18027": "script",
+    "21912": "script",
+    "26524": "script",
+    "26589": "script",
+    "29833": "script",
+    "30005": "script",
+    "30296": "script",
+    "30297": "script",
+    "31684": "script",
+    "34592": "script",
+    "34933": "script",
+    "36560": "script",
+    "37031": "script"
+  },
+  "mods": {
+    "8105": {
+      "call": "works",
+      "patch": "2.51",
+      "set": "2026-12-24T05:45:09.067Z"
+    },
+    "9209": {
+      "call": "works",
+      "patch": "2.51",
+      "set": "2026-12-24T05:45:06.670Z"
+    },
+    "12490": {
+      "next": "2.5.2 beta"
+    },
+    "13181": {
+      "call": "works",
+      "patch": "2.51",
+      "set": "2026-12-22T18:56:02.766Z"
+    },
+    "14025": {
+      "call": "works",
+      "patch": "2.51",
+      "set": "2026-12-18T17:07:19.655Z"
+    },
+    "14211": {
+      "call": "works",
+      "patch": "2.51",
+      "set": "2026-12-18T17:07:34.345Z"
+    },
+    "16310": {
+      "call": "works",
+      "patch": "2.51",
+      "set": "2026-12-19T22:02:52.758Z",
+      "note": "Needs Window Utils 1.3.0"
+    },
+    "18027": {
+      "call": "works",
+      "patch": "2.51",
+      "set": "2026-12-20T03:47:54.670Z"
+    },
+    "18382": {
+      "call": "works",
+      "patch": "2.51",
+      "set": "2026-12-22T18:55:51.086Z"
+    },
+    "20808": {
+      "call": "works",
+      "patch": "2.51",
+      "set": "2026-12-18T17:06:51.537Z"
+    },
+    "22129": {
+      "call": "works",
+      "patch": "2.51",
+      "set": "2026-12-18T17:14:44.742Z"
+    },
+    "22340": {
+      "call": "works",
+      "patch": "2.51",
+      "set": "2026-12-18T17:07:26.167Z"
+    },
+    "23079": {
+      "next": "2.0",
+      "call": "progress",
+      "patch": "2.51",
+      "set": "2026-12-24T06:17:15.975Z"
+    },
+    "26524": {
+      "call": "progress",
+      "next": "2.0",
+      "patch": "2.51",
+      "set": "2026-12-18T03:38:11Z"
+    },
+    "28669": {
+      "call": "works",
+      "patch": "2.51",
+      "set": "2026-12-18T17:07:45.933Z"
+    },
+    "29833": {
+      "call": "progress",
+      "patch": "2.51",
+      "set": "2026-12-24T06:17:11.397Z"
+    },
+    "30005": {
+      "call": "works",
+      "patch": "2.51",
+      "set": "2026-12-22T18:07:31.747Z"
+    },
+    "30296": {
+      "call": "progress",
+      "next": "2.0",
+      "patch": "2.51",
+      "set": "2026-12-18T07:29:52Z"
+    },
+    "30297": {
+      "call": "progress",
+      "next": "2.0",
+      "patch": "2.51",
+      "set": "2026-12-18T07:29:52Z"
+    },
+    "31684": {
+      "call": "progress",
+      "next": "2.0",
+      "patch": "2.51",
+      "set": "2026-12-18T03:38:11Z"
+    },
+    "34592": {
+      "call": "works",
+      "patch": "2.51",
+      "set": "2026-12-24T06:17:04.630Z"
+    },
+    "34858": {
+      "next": "1.6.0",
+      "call": "works",
+      "patch": "2.51",
+      "set": "2026-12-24T05:45:11.740Z"
+    },
+    "34933": {
+      "call": "works",
+      "patch": "2.51",
+      "set": "2026-12-24T05:45:03.222Z"
+    },
+    "37031": {
+      "call": "works",
+      "patch": "2.51",
+      "set": "2026-12-22T18:55:24.948Z"
+    }
+  }
+}
