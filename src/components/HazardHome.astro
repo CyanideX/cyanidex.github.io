@@ -3,7 +3,7 @@ import Hero from './Hero.astro';
 import StatusFx from './StatusFx.astro';
 import ModPic from './ModPic.astro';
 import AlertNote from './AlertNote.astro';
-import { compact, counts, date, game, href, loadouts, mods, newest, scripted, stats, tagFor, upcoming } from '../lib/data';
+import { compact, counts, date, game, href, loadouts, mods, newest, scripted, stats, tagFor, upcoming, type Mod } from '../lib/data';
 
 interface Props {
   theme?: 'hazard' | 'wall';
@@ -12,8 +12,9 @@ const { theme = 'hazard' } = Astro.props;
 const updated = mods.filter((m) => m.state === 'updated').sort(newest).slice(0, 3);
 const latest = updated.length ? updated : mods.slice().sort((a, b) => b.downloads - a.downloads).slice(0, 3);
 const showcase = updated.length
-  ? { title: 'Recently updated', more: 'mods/?sort=updated' }
+  ? { title: 'New and updated', more: 'mods/?sort=updated' }
   : { title: 'Most popular', more: 'mods/' };
+const when = (m: Mod) => `${date(m.updated) === date(m.released) ? 'Released' : 'Updated'} ${date(m.updated)}`;
 const portals = [
   { num: '01', to: 'mods/', big: String(stats.count), label: 'Mods', text: 'Every Cyberpunk mod I make, with versions and what each one needs.' },
   { num: '02', to: 'patch/', big: `${counts.updated}/${scripted}`, label: `Updated for ${game.version}`, text: 'Which script mods are updated, in progress, unconfirmed or broken.', bar: true },
@@ -67,7 +68,7 @@ const portals = [
           <StatusFx state={m.state} tag={tagFor(m)} delay={`${i * 1.7}s`} />
         </span>
         <span class="fresh__row">
-          <span><span class="fresh__name">{m.name}</span><span class="fresh__when">{updated.length ? `Updated ${date(m.updated)}` : `${compact(m.downloads)} downloads`}</span></span>
+          <span><span class="fresh__name">{m.name}</span><span class="fresh__when">{updated.length ? when(m) : `${compact(m.downloads)} downloads`}</span></span>
           <span class="fresh__ver">v{m.version}</span>
         </span>
         <span class="grow" aria-hidden="true"></span>

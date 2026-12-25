@@ -112,11 +112,6 @@
       "line": "Free fly around Night City, with FPV drone flying built in."
     },
     {
-      "key": "focus",
-      "name": "Focus",
-      "line": "A real lens for V. Whatever you look at is sharp, everything else blurs by distance."
-    },
-    {
       "key": "echo",
       "name": "Echo",
       "line": "Cinematic camera paths and target tracking for your shots."
@@ -262,6 +257,12 @@
       2380,
       1511
     ],
-    "9215": []
+    "9215": [],
+    "35924": [
+      2380,
+      1511,
+      7780,
+      30296
+    ]
   }
 }

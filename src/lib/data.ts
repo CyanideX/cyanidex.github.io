@@ -59,6 +59,7 @@ export interface Mod {
   category: string;
   downloads: number;
   endorsements: number;
+  released: string;
   updated: string;
   url: string;
   image?: ImageMetadata;
@@ -99,6 +100,7 @@ export const mods: Mod[] = rawMods.map((m) => {
     category: m.category,
     downloads: m.downloads,
     endorsements: m.endorsements,
+    released: m.created,
     updated: m.updated,
     url: `https://www.nexusmods.com/cyberpunk2077/mods/${m.id}`,
     image: m.image ? imageByFile.get(m.image) : undefined,
