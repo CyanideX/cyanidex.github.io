@@ -51,7 +51,7 @@ It shows each step while it publishes, then waits for the live site to have the 
 
 Asks people which game version they're on and which mods they want backported. A small card shows on every page until they vote or close it, and the results are on `/poll/`.
 
-- `data/poll.json` has the versions, the versions I'd backport to and the mods on offer, by Nexus id. Set `open` to false to stop voting and leave the results up. A new `id` starts a new poll at zero.
+- `data/poll.json` has the versions, the versions I'd backport to and the mods on offer, by Nexus id. The rest of my mods are behind a search box under those. Set `open` to false to stop voting and leave the results up. A new `id` starts a new poll at zero.
 - GitHub Pages can't store votes, so they go to a small Cloudflare Worker in `poll/`, on the free plan. Its address is `api` in `data/poll.json`, and while that's empty the site doesn't show the poll at all.
 - One vote per person, no login. The browser remembers its vote and can change it. Private windows and cleared cookies get caught by IP and browser version, with 5 votes at most from one IP. A VPN still gets around it. IPs are scrambled before they're saved.
 - To try it on this PC, run `npm run poll:dev`, then `npm run dev` with `POLL_API` set to `http://localhost:8787`. Those votes stay local.

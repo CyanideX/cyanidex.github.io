@@ -9,7 +9,7 @@ const boot = {
   open: poll.open,
   versions: poll.versions.map((v) => ({ key: v, label: versionLabel(v) })),
   targets: poll.targets,
-  mods: Object.fromEntries(poll.mods.map((m) => [m.id, m.name]))
+  mods: Object.fromEntries([...poll.mods, ...poll.more].map((m) => [m.id, m.name]))
 };
 ---
 <Base title="Poll // CyanideX" description="Tell me which Cyberpunk 2077 version you're on and which mods you want backported." noindex={!poll.api}>
@@ -38,6 +38,11 @@ const boot = {
             <div class="chips" role="group" aria-labelledby="q-mods">
               {poll.mods.map((m) => <button type="button" class="chip" data-mod={m.id} aria-pressed="false">{m.name}</button>)}
             </div>
+            <label class="search q__find"><span class="sr">Find another mod</span><input id="find" type="search" placeholder="Want a different one? Search all my mods" autocomplete="off"></label>
+            <div class="chips" role="group" aria-label="More mods">
+              {poll.more.map((m) => <button type="button" class="chip" data-mod={m.id} data-find={m.name.toLowerCase()} aria-pressed="false" hidden>{m.name}</button>)}
+            </div>
+            <p id="none" class="muted" hidden>None of my mods match that.</p>
           </section>
 
           <div class="send">
@@ -68,6 +73,7 @@ const boot = {
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip--big { min-height: 56px; min-width: 92px; justify-content: center; font: 700 24px var(--hud); }
   .q__target { align-self: flex-start; }
+  .q__find { max-width: 460px; }
   .muted { font-size: 13px; color: var(--muted); }
   .note { color: var(--muted); }
   .send { display: flex; flex-wrap: wrap; gap: 8px; }

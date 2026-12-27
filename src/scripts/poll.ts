@@ -14,6 +14,8 @@ function start() {
   const versions = form.querySelectorAll<HTMLElement>('[data-version]');
   const targets = form.querySelectorAll<HTMLElement>('[data-target]');
   const chips = form.querySelectorAll<HTMLElement>('[data-mod]');
+  const more = form.querySelectorAll<HTMLElement>('[data-find]');
+  const find = $('find') as HTMLInputElement;
 
   const mine = ballot(data.id);
   const asked = new URLSearchParams(location.search).get('v');
@@ -30,6 +32,14 @@ function start() {
     for (const b of versions) b.setAttribute('aria-pressed', String(b.dataset.version === version));
     for (const b of targets) b.setAttribute('aria-pressed', String(b.dataset.target === target));
     for (const b of chips) b.setAttribute('aria-pressed', String(picked.has(Number(b.dataset.mod))));
+    const q = find.value.trim().toLowerCase();
+    let hits = 0;
+    for (const b of more) {
+      const hit = !!q && b.dataset.find!.includes(q);
+      if (hit) hits++;
+      b.hidden = !hit && !picked.has(Number(b.dataset.mod));
+    }
+    $('none').hidden = !q || hits > 0;
   }
 
   function say(text: string, bad = false) {
@@ -124,6 +134,9 @@ function start() {
     if (!picked.delete(id)) picked.add(id);
     paint();
   });
+  find.addEventListener('input', paint);
+  // Enter in the search would send the vote
+  find.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
   form.addEventListener('submit', (e) => { e.preventDefault(); send(); });
   $('peek').addEventListener('click', () => results(''));
   again.addEventListener('click', showForm);

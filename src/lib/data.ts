@@ -128,7 +128,8 @@ const byName = new Map(mods.map((m) => [m.name, m]));
 export const poll = {
   ...pollJson,
   api: process.env.POLL_API ?? pollJson.api,
-  mods: pollJson.mods.map((id) => byId.get(id)).filter((m): m is Mod => !!m).sort((a, b) => a.name.localeCompare(b.name))
+  mods: mods.filter((m) => pollJson.mods.includes(m.id)).sort((a, b) => a.name.localeCompare(b.name)),
+  more: mods.filter((m) => !pollJson.mods.includes(m.id)).sort((a, b) => a.name.localeCompare(b.name))
 };
 export const pollRunning = !!poll.api && poll.open;
 export const versionLabel = (v: string) => (v === 'older' ? 'Older' : v);
