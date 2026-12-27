@@ -1,0 +1,60 @@
+---
+import FileTree from './FileTree.astro';
+import Rich from './Rich.astro';
+import { game, type Guide } from '../lib/data';
+
+interface Props { guide: Guide }
+const { title, intro, ways, files } = Astro.props.guide;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="guide" aria-label={title}>
+  <h3 class="guide__head"><span class="hud">MOST ASKED</span>{title}</h3>
+  <p class="intro">{intro}</p>
+  {ways.map((w) => (
+    <div class="way">
+      <h4>{w.name}<span class="hud">{w.tag}</span></h4>
+      {w.readyFor && w.readyFor !== game.version && <p class="stale">{w.stale}</p>}
+      <ol class="cards">
+        {w.steps.map((s, i) => <li><b>{pad(i + 1)}</b><span>{s.head}</span><Rich text={s.body} /></li>)}
+      </ol>
+      {w.warn && <p class="warn">{w.warn}</p>}
+    </div>
+  ))}
+  {files && (
+    <div class="way">
+      <h4>{files.title}</h4>
+      <p class="intro">{files.intro}</p>
+      <ol class="how">{files.steps.map((t) => <li>{t}</li>)}</ol>
+      <div class="trees">
+        {files.trees.map((t) => <div><p class="hud">{t.name}</p><FileTree paths={t.paths} wipe={t.wipe} /></div>)}
+      </div>
+      <p class="warn">{files.warn}</p>
+      <a class="btn btn--yellow go" href={files.url}>Open the Files tab</a>
+    </div>
+  )}
+</section>
+
+<style>
+  .guide { display: flex; flex-direction: column; gap: 16px; padding: 22px clamp(16px, 2.4vw, 28px) 24px; background: var(--ink); border-top: 4px solid var(--yellow); }
+  .guide__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-weight: 800; font-size: 22px; }
+  .guide__head .hud { padding: 3px 9px; background: var(--yellow); color: var(--ink); font-size: 12px; letter-spacing: 0.18em; }
+  .intro { max-width: 720px; font-size: 15px; color: var(--soft); }
+  .stale { font-size: 14px; color: var(--yellow); }
+  .warn { font-size: 14px; color: #ffb3be; }
+
+  .way { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+  .way h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; font-weight: 800; font-size: 18px; }
+  .way h4 .hud { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--yellow); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .cards li { display: flex; flex-direction: column; gap: 6px; padding: 16px; background: var(--panel); }
+  .cards b { font: 700 30px/1 var(--hud); color: var(--yellow); }
+  .cards span { font-weight: 700; }
+  .cards :global(p) { font-size: 14px; color: var(--soft); }
+
+  .how { display: flex; flex-direction: column; gap: 6px; margin: 0; padding-left: 1.4em; font-size: 15px; }
+  .how li::marker { color: var(--yellow); font-weight: 700; }
+  .trees { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 10px; align-items: start; }
+  .trees .hud { margin-bottom: 6px; font-size: 13px; letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; }
+  .go { align-self: flex-start; min-height: 44px; font-size: 13px; }
+</style>

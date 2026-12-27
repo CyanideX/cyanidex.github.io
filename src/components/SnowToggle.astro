@@ -1,0 +1,21 @@
+<button class="snowbtn" type="button" role="switch" aria-checked="true" aria-label="Snow" title="Snow on or off" data-snow>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"></path>
+    <path d="m9.2 3.8 2.8 2.6 2.8-2.6M9.2 20.2l2.8-2.6 2.8 2.6M3.4 10.6l3.7-1.1L6.2 5.7M17.8 18.3l-.9-3.8 3.7-1.1M6.2 18.3l.9-3.8-3.7-1.1M20.6 10.6l-3.7-1.1.9-3.8"></path>
+    <path class="snowbtn__off" d="M3 3l18 18"></path>
+  </svg>
+</button>
+
+<style>
+  .snowbtn { display: none; flex: none; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; border: 0; background: transparent; }
+  .snowbtn:hover svg { rotate: 60deg; }
+  .snowbtn svg { transition: rotate 0.5s var(--ease); }
+  .snowbtn__off { display: none; }
+  :global([data-winter]) .snowbtn { display: inline-flex; }
+  :global([data-winter='off']) .snowbtn svg { opacity: 0.55; }
+  :global([data-winter='off']) .snowbtn__off { display: inline; }
+  /* Matches the menu button it sits next to */
+  @media (max-width: 1080px) {
+    .snowbtn { background: var(--ink); color: var(--yellow); }
+  }
+</style>

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.publish/
+.astro/
+.wrangler/
+/_plans/
+src/data/gen/
+src/assets/mods/

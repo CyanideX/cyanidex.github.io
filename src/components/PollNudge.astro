@@ -1,0 +1,41 @@
+---
+import { href, poll, versionLabel } from '../lib/data';
+---
+<aside id="nudge" class="nudge" aria-labelledby="nudge-q" data-poll={poll.id} hidden>
+  <div class="nudge__head">
+    <p class="nudge__k hud">QUICK POLL</p>
+    <button id="nudge-x" class="nudge__x" type="button" aria-label="Hide the poll">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+    </button>
+  </div>
+  <p id="nudge-q" class="nudge__q">Which game version are you on?</p>
+  <p class="nudge__picks">
+    {poll.versions.map((v) => <a href={href(`poll/?v=${v}`)}>{versionLabel(v)}</a>)}
+  </p>
+</aside>
+
+<script>
+  import { ballot, keep } from '../scripts/ballot';
+
+  const nudge = document.getElementById('nudge')!;
+  const mine = ballot(nudge.dataset.poll!);
+  nudge.hidden = !!mine.vote || !!mine.hide;
+  document.getElementById('nudge-x')!.addEventListener('click', () => {
+    keep({ ...mine, hide: true });
+    nudge.hidden = true;
+  });
+</script>
+
+<style>
+  /* Under the mod details sheet and the nav menu */
+  .nudge { position: fixed; right: 16px; bottom: 16px; z-index: 25; max-width: calc(100vw - 32px); padding: 10px 16px 16px; background: var(--ink); border-top: 4px solid var(--yellow); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); animation: cx-in 0.5s var(--ease) both; }
+  .nudge__head { display: flex; align-items: center; justify-content: space-between; }
+  .nudge__k { font-size: 12px; color: var(--yellow); }
+  .nudge__x { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-right: -12px; border: 0; background: none; color: var(--soft); }
+  .nudge__x:hover { color: var(--yellow); }
+  .nudge__q { font-weight: 700; }
+  .nudge__picks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  /* Not .chip, the Mods and My stack scripts take every one of those on the page */
+  .nudge__picks a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 13px; border: 1px solid rgba(255, 255, 255, 0.16); color: #e0e0e0; font-weight: 700; font-size: 13px; text-decoration: none; }
+  .nudge__picks a:hover { border-color: var(--yellow); }
+</style>

@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Band from '../components/Band.astro';
+import { inlineJson, poll, versionLabel } from '../lib/data';
+
+const boot = {
+  id: poll.id,
+  api: poll.api,
+  open: poll.open,
+  versions: poll.versions.map((v) => ({ key: v, label: versionLabel(v) })),
+  targets: poll.targets,
+  mods: Object.fromEntries(poll.mods.map((m) => [m.id, m.name]))
+};
+---
+<Base title="Poll // CyanideX" description="Tell me which Cyberpunk 2077 version you're on and which mods you want backported." noindex={!poll.api}>
+  <Band label="Poll" kicker="NO LOGIN // TAKES 10 SECONDS" tagline="have-your-say" taglineLabel="have your say" banner="WHAT TO BACKPORT">
+    POLL
+  </Band>
+
+  <div class="wrap poll">
+    {!poll.api ? <p class="note">There's no poll running right now.</p> : (
+      <>
+        <form id="form" class="form" hidden>
+          <section class="q" aria-labelledby="q-version">
+            <h2 id="q-version" class="h2">Which version are you on?</h2>
+            <div class="chips" role="group" aria-labelledby="q-version">
+              {poll.versions.map((v) => <button type="button" class="chip chip--big" data-version={v} aria-pressed="false">{versionLabel(v)}</button>)}
+            </div>
+            <p class="muted">The game shows it on the main menu.</p>
+          </section>
+
+          <section class="q" aria-labelledby="q-mods">
+            <h2 id="q-mods" class="h2">Want anything backported?</h2>
+            <p class="muted">Pick the mods you'd use on an older version. Skip this if you don't need any.</p>
+            <div class="seg q__target" role="group" aria-label="Backport to">
+              {poll.targets.map((t) => <button type="button" data-target={t} aria-pressed="false">For {t}</button>)}
+            </div>
+            <div class="chips" role="group" aria-labelledby="q-mods">
+              {poll.mods.map((m) => <button type="button" class="chip" data-mod={m.id} aria-pressed="false">{m.name}</button>)}
+            </div>
+          </section>
+
+          <div class="send">
+            <button id="send" class="btn btn--yellow" type="submit">Send my vote</button>
+            <button id="peek" class="btn btn--line" type="button">Just show the results</button>
+          </div>
+          <p class="muted">One vote each, and you can change it later. Your IP gets scrambled before it's saved, and it's only there to stop double votes.</p>
+        </form>
+        <p id="say" class="say" role="status"></p>
+        <section id="results" class="results" aria-label="Results" hidden></section>
+        <button id="again" class="btn btn--line again" type="button" hidden></button>
+        <noscript><p class="note">The poll needs JavaScript.</p></noscript>
+      </>
+    )}
+  </div>
+
+  <script id="poll-data" type="application/json" set:html={inlineJson(boot)} />
+</Base>
+
+<script>
+  import '../scripts/poll';
+</script>
+
+<style>
+  .poll { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-top: var(--below-band); padding-bottom: clamp(56px, 6vw, 88px); }
+  .form, .q { display: flex; flex-direction: column; gap: 14px; }
+  .form { gap: 36px; max-width: 860px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip--big { min-height: 56px; min-width: 92px; justify-content: center; font: 700 24px var(--hud); }
+  .q__target { align-self: flex-start; }
+  .muted { font-size: 13px; color: var(--muted); }
+  .note { color: var(--muted); }
+  .send { display: flex; flex-wrap: wrap; gap: 8px; }
+  .say { font-weight: 700; }
+  .say:empty { display: none; }
+  .say[data-bad] { color: var(--red-text); }
+  .results { width: 100%; }
+</style>
+
+<style is:global>
+  /* The script builds these, so scoped styles would miss them */
+  .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 32px; align-items: start; }
+  .results .bars { display: flex; flex-direction: column; gap: 14px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .results .bars__row { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; font-size: 14px; }
+  .results .bars__n { font: 700 16px var(--hud); letter-spacing: 0.06em; white-space: nowrap; }
+  .results .bars__track { height: 8px; margin-top: 6px; background: var(--panel-3); }
+  .results .bars__track span { display: block; height: 100%; background: var(--yellow); }
+  .results .bars__none { margin-top: 16px; font-size: 14px; color: var(--muted); }
+</style>

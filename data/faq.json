@@ -1,0 +1,1509 @@
+{
+  "top": [
+    "nova-city/uninstall",
+    "nova-city/save-crashes",
+    "getting-started/game-updated",
+    "getting-started/redscript-error",
+    "getting-started/crash",
+    "getting-started/not-in-mod-settings",
+    "getting-started/uninstall-by-hand",
+    "nova-city/too-dark",
+    "nova-city/too-bright",
+    "nova-city/other-mods",
+    "lut-switcher/no-luts",
+    "lut-switcher/nothing-changes",
+    "torrent/needs-nova-city",
+    "torrent/no-lightning",
+    "garage-manager/garage-and-xutils"
+  ],
+  "general": [
+    {
+      "id": "game-updated",
+      "q": "The game just updated and my mods broke. What now?",
+      "a": "Core mods go first (RED4ext, redscript, CET, Codeware, TweakXL, ArchiveXL), then everyone else can update. The Patch page shows where each of my mods stands. If you can, stay on the old game version until the ones you need are ready.",
+      "tags": [
+        "update",
+        "crash"
+      ],
+      "links": [
+        {
+          "label": "Patch page",
+          "url": "patch/"
+        }
+      ]
+    },
+    {
+      "id": "redscript-error",
+      "q": "It says REDscript compilation has failed",
+      "a": "The popup lists the mods it tripped over. Update those and everything they require, starting with redscript, Codeware and Mod Settings. If one isn't updated for your game version yet, remove it until it is.\nOne broken script stops every script from loading, so mods that aren't on the list will act dead too.",
+      "tags": [
+        "update",
+        "not showing"
+      ]
+    },
+    {
+      "id": "red4ext-incompatible",
+      "q": "RED4ext says a plugin is incompatible with the current patch",
+      "a": "That plugin was built for a different game version. Look on its Files tab for the build that matches yours, or turn it off until there's one.",
+      "tags": [
+        "update"
+      ]
+    },
+    {
+      "id": "which-file",
+      "q": "Which file do I download?",
+      "a": "The one under Main files for your game version. If there's more than one, the version is in the file's name or its changelog. Optional files are add-ons, so only grab the ones you want.\nStaying on an older game version? Look under Old files.",
+      "tags": [
+        "install",
+        "update"
+      ]
+    },
+    {
+      "id": "install-by-hand",
+      "q": "How do I install a mod without a mod manager?",
+      "a": "Open the zip and drag what's inside into your Cyberpunk 2077 folder, the one with `archive`, `bin` and `r6` in it. Say yes if Windows asks to merge folders. Install everything on the mod's requirements list the same way.",
+      "tags": [
+        "install"
+      ]
+    },
+    {
+      "id": "uninstall-by-hand",
+      "q": "How do I uninstall a mod without a mod manager?",
+      "a": "Nexus shows you every file a mod installs. Open the mod's Files tab, find the version you have and click Preview file contents. That tree is laid out like your Cyberpunk 2077 folder, so open the same folders on your PC and delete the files it lists.\nOnly delete what's on the list. Folders like `archive/pc/mod`, `red4ext/plugins` and `r6/scripts` are shared with your other mods. A folder named after the mod itself can go completely.\nNova City 2 needs one more step, see its page here first.",
+      "tags": [
+        "uninstall"
+      ],
+      "links": [
+        {
+          "label": "Uninstall Nova City",
+          "url": "help/#nova-city"
+        }
+      ]
+    },
+    {
+      "id": "update-by-hand",
+      "q": "How do I update a mod without a mod manager?",
+      "a": "Delete the old version's files first, then install the new one. Leftover files from old versions are behind a lot of \"it stopped working\" reports.",
+      "tags": [
+        "update",
+        "install"
+      ]
+    },
+    {
+      "id": "mid-playthrough",
+      "q": "Can I remove your mods in the middle of a playthrough?",
+      "a": "Most of them, yes. Two need a step first.\nNova City 2: saves made during one of its weathers crash without it, so follow its uninstall guide.\nThe Grid: if you used the experimental blackout settings, turn on Restore Fuses under Debug and save before you remove it.",
+      "tags": [
+        "uninstall"
+      ]
+    },
+    {
+      "id": "not-in-mod-settings",
+      "q": "A mod isn't in Mod Settings",
+      "a": "Check that Mod Settings, RED4ext and redscript are installed and updated, and that the mod supports your game version. If you got a redscript error at launch, fix that first. Nothing shows up until it's gone.",
+      "tags": [
+        "not showing",
+        "settings"
+      ]
+    },
+    {
+      "id": "missing-window",
+      "q": "I can't find a mod's window",
+      "a": "Mods with their own window live in the CET overlay. Open it with the key you picked the first time you launched with CET.\nIf only one window is missing, it might be off screen. Use Rescue all windows in Window Switcher's start menu, or close the game and delete `layout.ini` in `bin/x64/plugins/cyber_engine_tweaks`.\nIf the overlay never opens at all, update CET. Some players on Windows 11 found it stopped loading after a Windows update, and there's a thread about that on CET's GitHub.",
+      "tags": [
+        "not showing"
+      ],
+      "links": [
+        {
+          "label": "CET not loading",
+          "url": "https://github.com/maximegmd/CyberEngineTweaks/issues/1083"
+        }
+      ]
+    },
+    {
+      "id": "crash",
+      "q": "My game crashes. How do I find the mod?",
+      "a": "Install Advanced Crash Reporter, it usually names a suspect. If it doesn't, turn off half your mods and launch. Keep halving whichever half crashes until one's left.\nYou can also paste your logs into the reader on this page.",
+      "tags": [
+        "crash"
+      ],
+      "links": [
+        {
+          "label": "Read my log",
+          "url": "help/#logs"
+        }
+      ]
+    },
+    {
+      "id": "bug-report",
+      "q": "What should I put in a bug report?",
+      "a": "Your game version, the mod's version, your mod list and the logs. For anything you can see, add a screenshot, where you were and the weather. Weather Switcher has a button that copies your location and weather in one go.\n\"It doesn't work\" on its own doesn't give me anything to fix.",
+      "tags": [
+        "bug reports"
+      ]
+    },
+    {
+      "id": "linux",
+      "q": "Do your mods work on Linux?",
+      "a": "Most should run through Proton, but I only test on Windows. If something breaks, send me the log and say which Proton version you're on.",
+      "tags": [
+        "linux"
+      ]
+    }
+  ],
+  "mods": {
+    "12490": {
+      "slug": "nova-city",
+      "guide": {
+        "title": "How to uninstall Nova City",
+        "intro": "Saves made during one of Nova City's weathers crash without it. There are two ways around that, pick one.",
+        "ways": [
+          {
+            "name": "With the uninstall file",
+            "tag": "Works for every save",
+            "readyFor": "2.51",
+            "stale": "There's no uninstall file for the newest game version yet. If you've updated, save on sunny first. These steps still work on 2.51 and 2.5.",
+            "steps": [
+              {
+                "head": "Download the uninstall file",
+                "body": "There are two under Optional files on the Files tab, Nova City - Uninstall (2.51) and Nova City - Uninstall (2.5). Get the one for your game version."
+              },
+              {
+                "head": "Remove Nova City 2",
+                "body": "Use your mod manager, or delete the files listed below."
+              },
+              {
+                "head": "Install the uninstall file",
+                "body": "Same as any other mod. Keep RED4ext, it won't load without it."
+              },
+              {
+                "head": "Load your save",
+                "body": "Saves made during a Nova City weather load as sunny. Leave the uninstall file in, your older saves still need it."
+              }
+            ]
+          },
+          {
+            "name": "Save on sunny first",
+            "tag": "No extra file",
+            "steps": [
+              {
+                "head": "Set the weather to sunny",
+                "body": "Pick Sunny in Weather Switcher. Don't have it? Paste `Game.GetWeatherSystem():SetWeather('24h_weather_sunny', 0, 9)` in the CET console."
+              },
+              {
+                "head": "Wait a minute, then save",
+                "body": "The old weather has to fade out first. Make a new save, and not in Dogtown or mid-quest, those can force their own weather."
+              },
+              {
+                "head": "Reload that save",
+                "body": "Do it while Nova City is still installed and check it's still sunny."
+              },
+              {
+                "head": "Quit and remove Nova City 2",
+                "body": "Use your mod manager, or delete the files listed below. Then load that same save. Stuck on sunny? Click Reset/Resume Weather in Weather Switcher."
+              }
+            ],
+            "warn": "This only saves the one you just made. Older saves made during a Nova City weather still crash. If this one does too, use the uninstall file."
+          }
+        ],
+        "files": {
+          "title": "Removing the files by hand",
+          "intro": "No mod manager? Nexus shows you exactly what to delete.",
+          "steps": [
+            "Open the Files tab on Nexus and find the version you installed.",
+            "Click Preview file contents. The tree it shows is laid out like your Cyberpunk 2077 folder.",
+            "Open the same folders on your PC and delete the files in red."
+          ],
+          "url": "https://www.nexusmods.com/cyberpunk2077/mods/12490?tab=files",
+          "trees": [
+            {
+              "name": "2.5.0 and newer",
+              "paths": [
+                "archive/pc/mod/#####-NovaCity2.archive",
+                "red4ext/plugins/NovaCity/NovaCity.dll",
+                "red4ext/plugins/NovaCity/scripts/NovaCity.reds",
+                "red4ext/plugins/NovaCity/scripts/NovaCityConfig.reds",
+                "bin/x64/plugins/cyber_engine_tweaks/mods/WeatherSwitcher/Resources/customWeatherStates.json"
+              ],
+              "wipe": [
+                "red4ext/plugins/NovaCity"
+              ]
+            },
+            {
+              "name": "2.3.3 and older",
+              "paths": [
+                "archive/pc/mod/#####-NovaCity2.archive",
+                "bin/x64/plugins/cyber_engine_tweaks/mods/WeatherSwitcher/Resources/customWeatherStates.json"
+              ]
+            }
+          ],
+          "warn": "Leave the other folders alone, the rest of your mods live in them. If you don't use Weather Switcher, its whole WeatherSwitcher folder can go too."
+        }
+      },
+      "qs": [
+        {
+          "id": "uninstall",
+          "q": "How do I uninstall Nova City?",
+          "a": "There are two ways, and the full guide has the steps for both.\nWith the uninstall file: remove Nova City, install Nova City - Uninstall from the Files tab in its place and keep RED4ext. There's one for 2.51 and one for 2.5, so get the one for your game version. Every save loads, and ones made during a Nova City weather load as sunny.\nWithout it: set the weather to sunny in Weather Switcher, wait a minute, save, reload that save to check it's still sunny, then quit and remove Nova City. Only that save is safe, older ones can still crash.\nIf you don't use a mod manager, open the Files tab on Nexus, click Preview file contents under your version and delete the files it shows.",
+          "tags": [
+            "uninstall",
+            "crash"
+          ],
+          "links": [
+            {
+              "label": "Full guide",
+              "url": "help/#nova-city"
+            },
+            {
+              "label": "Files tab",
+              "url": "https://www.nexusmods.com/cyberpunk2077/mods/12490?tab=files"
+            }
+          ]
+        },
+        {
+          "id": "save-crashes",
+          "q": "I removed Nova City and now my save crashes",
+          "a": "Your save was made during one of its weathers. Install the Nova City - Uninstall for your game version from the Files tab, keep RED4ext, and it loads as sunny. Putting Nova City back works too.",
+          "tags": [
+            "uninstall",
+            "crash"
+          ],
+          "links": [
+            {
+              "label": "Files tab",
+              "url": "https://www.nexusmods.com/cyberpunk2077/mods/12490?tab=files"
+            }
+          ]
+        },
+        {
+          "id": "update",
+          "q": "How do I update Nova City?",
+          "a": "You don't need the uninstall file for that. Delete the old `red4ext/plugins/NovaCity` folder, and `r6/scripts/NovaCity` if you have one, then install the new version over the rest. A mod manager does it for you.",
+          "tags": [
+            "update",
+            "install"
+          ]
+        },
+        {
+          "id": "which-file",
+          "q": "Which file is for my game version?",
+          "a": "Nova City (2.51) and Nova City (2.5) are both under Main files, and they aren't interchangeable. On 2.31, use 2.3.2 from Old files.",
+          "tags": [
+            "update",
+            "install"
+          ],
+          "links": [
+            {
+              "label": "Files tab",
+              "url": "https://www.nexusmods.com/cyberpunk2077/mods/12490?tab=files"
+            }
+          ]
+        },
+        {
+          "id": "too-dark",
+          "q": "It's too dark at night. Is that a bug?",
+          "a": "No, night is meant to look like night. Turn up Night Exposure in Mod Settings, and Interior Exposure for dark rooms, or add Nova Optics to boost shadow exposure. Still too dark? Check your display calibration and gamma.",
+          "tags": [
+            "too dark",
+            "settings"
+          ]
+        },
+        {
+          "id": "too-bright",
+          "q": "Everything suddenly gets blindingly bright",
+          "a": "Install The Nullifier, it's required now. Some of the game's own areas and quests override exposure and it stops them. Then make sure your Nova City file matches your game version and nothing else changes weather or exposure.\nStill happening? Send me a screenshot with the location and weather from Weather Switcher.",
+          "tags": [
+            "visuals",
+            "bug reports"
+          ],
+          "links": [
+            {
+              "label": "The Nullifier",
+              "url": "https://www.nexusmods.com/cyberpunk2077/mods/23091"
+            }
+          ]
+        },
+        {
+          "id": "always-sunny",
+          "q": "It's been sunny for days",
+          "a": "Some quests and areas hold the weather, so try somewhere else first. If you've been using Weather Switcher, click Reset/Resume Weather. Check that The Nullifier is installed too.",
+          "tags": [
+            "weather"
+          ]
+        },
+        {
+          "id": "weather-replaced",
+          "q": "The log says another weather mod replaced Nova City's weather",
+          "a": "If you don't have another weather mod, ignore it. 2.5.0 and 2.5.1 could say that when nothing was wrong, and newer versions don't check for it anymore.",
+          "tags": [
+            "conflicts"
+          ]
+        },
+        {
+          "id": "weather-switcher",
+          "q": "Do I need Weather Switcher?",
+          "a": "No, but I recommend it. It lets you pick any of Nova City's weathers yourself. Without it, CET might warn about a missing `init.lua` in the WeatherSwitcher folder. That's harmless.",
+          "tags": [
+            "weather"
+          ]
+        },
+        {
+          "id": "other-mods",
+          "q": "Does it work with other weather or lighting mods?",
+          "a": "No. It doesn't work with Nova City 1 or any other weather, lighting, ENV or exposure mod. It does work with ReLUX, ENV Tuner and any LUT.",
+          "tags": [
+            "conflicts"
+          ]
+        },
+        {
+          "id": "ultra-fog",
+          "q": "Can I use Ultra Fog with it?",
+          "a": "Not the full version, it replaces the same weather file. Use Ultra Fog Lite instead.",
+          "tags": [
+            "conflicts"
+          ]
+        },
+        {
+          "id": "just-exposure",
+          "q": "Can I get just the exposure, without the weather?",
+          "a": "Not from Nova City. Nova Optics is what you want, it works on top of any weather mod.",
+          "tags": [
+            "visuals"
+          ],
+          "links": [
+            {
+              "label": "Nova Optics",
+              "url": "https://www.nexusmods.com/cyberpunk2077/mods/29190"
+            }
+          ]
+        },
+        {
+          "id": "ncr",
+          "q": "Where did the NCR (no custom rain) file go?",
+          "a": "It's gone. Turn off Custom Rain in Mod Settings instead.",
+          "tags": [
+            "settings",
+            "rain"
+          ]
+        },
+        {
+          "id": "day-speed",
+          "q": "Do I still need the Day Speed add-on?",
+          "a": "No, Time Speed in Mod Settings does the same job. If you keep the add-on, leave Time Speed at 8 and the add-on's speed wins.",
+          "tags": [
+            "settings"
+          ]
+        },
+        {
+          "id": "path-tracing",
+          "q": "Do I need path tracing?",
+          "a": "No, but that's what it's tuned for. It runs in ray tracing and raster too, I just can't chase problems that only show up there.",
+          "tags": [
+            "visuals",
+            "performance"
+          ]
+        },
+        {
+          "id": "vignette",
+          "q": "Do I need a vignette removal mod?",
+          "a": "No, Nova City has no vignette.",
+          "tags": [
+            "visuals"
+          ]
+        }
+      ],
+      "good": [
+        {
+          "name": "Any LUT",
+          "why": "Nova LUT, Edge LUT and the rest"
+        },
+        {
+          "name": "ENV Tuner",
+          "why": "works alongside it"
+        },
+        {
+          "name": "Nova Optics",
+          "why": "for more shadow exposure"
+        },
+        {
+          "name": "ReLUX",
+          "why": "real light sources to go with it"
+        },
+        {
+          "name": "Torrent",
+          "why": "every rainy weather has its own look"
+        }
+      ]
+    },
+    "37031": {
+      "slug": "torrent",
+      "qs": [
+        {
+          "id": "needs-nova-city",
+          "q": "Do I need Nova City 2?",
+          "a": "No, but storms and heavy rain come from it. Without it, set Lightning to All Rain in Mod Settings so the game's own rain gets lightning too.",
+          "tags": [
+            "weather",
+            "settings"
+          ]
+        },
+        {
+          "id": "no-lightning",
+          "q": "I never see any lightning",
+          "a": "It's rare on purpose, a storm only gets a strike every 15 minutes or so. Set Lightning to All Rain and turn up Frequency for more, or bind Strike Key and call one down while it's raining.",
+          "tags": [
+            "weather",
+            "settings"
+          ]
+        },
+        {
+          "id": "no-thunder",
+          "q": "There's lightning but no thunder",
+          "a": "Thunder needs AudioXL. It works alongside Audioware, so you can have both.",
+          "tags": [
+            "sound"
+          ]
+        },
+        {
+          "id": "faint-rain",
+          "q": "I can barely see the rain",
+          "a": "Real rain is hard to see in the dark, so that's partly the point. Turn up Visibility to make drops easier to see, or Intensity for more of them.",
+          "tags": [
+            "rain",
+            "settings"
+          ]
+        },
+        {
+          "id": "preem-water",
+          "q": "Do I still need Preem Water or Nova Rain?",
+          "a": "No. Torrent has its own water and rain. For something closer to Preem Water's clear look, change Water Look. If you'd rather keep Preem Water, turn off Torrent Water.",
+          "tags": [
+            "conflicts",
+            "water"
+          ]
+        },
+        {
+          "id": "rain-moves-with-car",
+          "q": "The rain moves with my car",
+          "a": "That's not Torrent, its rain stays put in the world. Look for another rain mod, Clear Rain did this to one player.",
+          "tags": [
+            "rain",
+            "conflicts"
+          ]
+        },
+        {
+          "id": "save-crashes",
+          "q": "My save crashes on load since I turned on the water",
+          "a": "Turn off Ray-Traced Water in Mod Settings and restart. If that's not enough, turn off Torrent Water.",
+          "tags": [
+            "crash",
+            "water"
+          ]
+        },
+        {
+          "id": "linux",
+          "q": "It freezes or crashes on Linux",
+          "a": "Update first, 1.5.0 fixed a crash on Proton. If it still freezes, turn off Torrent Water.",
+          "tags": [
+            "linux",
+            "crash"
+          ]
+        },
+        {
+          "id": "rain-sound-in-snow",
+          "q": "Why do I hear rain when it's snowing?",
+          "a": "Snow swaps the raindrops for flakes and leaves the rest of the weather alone. December Only goes by your real calendar, not the game's.",
+          "tags": [
+            "weather",
+            "sound"
+          ]
+        },
+        {
+          "id": "photo-mode",
+          "q": "Rain or snow doesn't show in photo mode",
+          "a": "I know, that's still on my list.",
+          "tags": [
+            "visuals"
+          ]
+        },
+        {
+          "id": "always-rain",
+          "q": "Can I make it rain all the time?",
+          "a": "Yes, with Weather Switcher. Pick a rainy weather and turn on Auto Apply.",
+          "tags": [
+            "weather",
+            "rain"
+          ],
+          "links": [
+            {
+              "label": "Weather Switcher",
+              "url": "https://www.nexusmods.com/cyberpunk2077/mods/18027"
+            }
+          ]
+        },
+        {
+          "id": "fps",
+          "q": "How do I get some FPS back?",
+          "a": "Drop Quality and Water Quality, set Rain Cover to Simple and turn off Storm Mist.",
+          "tags": [
+            "performance",
+            "settings"
+          ]
+        },
+        {
+          "id": "which-file",
+          "q": "Which file is for my game version?",
+          "a": "1.5.1 needs game version 2.51. On 2.5, use 1.5.0 from Old files. There's a separate 2.31 file under Main files.",
+          "tags": [
+            "update",
+            "install"
+          ],
+          "links": [
+            {
+              "label": "Files tab",
+              "url": "https://www.nexusmods.com/cyberpunk2077/mods/37031?tab=files"
+            }
+          ]
+        },
+        {
+          "id": "uninstall",
+          "q": "How do I uninstall it?",
+          "a": "Delete `red4ext/plugins/Torrent` and `red4ext/plugins/AudioXL/sounds/Torrent`. Nothing's stored in your save.",
+          "tags": [
+            "uninstall"
+          ]
+        }
+      ],
+      "good": [
+        {
+          "name": "Nova City 2",
+          "why": "for storms, mist and heavy rain"
+        },
+        {
+          "name": "AudioXL",
+          "why": "for thunder"
+        },
+        {
+          "name": "Weather Switcher",
+          "why": "to pick the weather"
+        }
+      ]
+    },
+    "16310": {
+      "slug": "lut-switcher",
+      "qs": [
+        {
+          "id": "no-luts",
+          "q": "I don't see any LUTs",
+          "a": "The main file is only the switcher. Download the LUT packs you want from Optional files on the same page. You can have as many as you like.",
+          "tags": [
+            "not showing",
+            "install"
+          ],
+          "links": [
+            {
+              "label": "Files tab",
+              "url": "https://www.nexusmods.com/cyberpunk2077/mods/16310?tab=files"
+            }
+          ]
+        },
+        {
+          "id": "nothing-changes",
+          "q": "I pick a LUT and nothing changes",
+          "a": "On game version 2.51 you need 3.6.0 or newer. If you have that, check that every requirement is updated, then delete all of LUT Switcher and its packs and reinstall. Old leftovers cause this a lot.",
+          "tags": [
+            "not working",
+            "update"
+          ]
+        },
+        {
+          "id": "missing-window",
+          "q": "I can't find the LUT Switcher window",
+          "a": "It's in the CET overlay. If it isn't there, you're missing a required file or one's out of date, and Codeware is the usual one.",
+          "tags": [
+            "not showing"
+          ]
+        },
+        {
+          "id": "empty-pack",
+          "q": "One pack is empty or missing (NCLM, Cyberpsycho, Cyberpunk Reloaded)",
+          "a": "Those only have SDR LUTs. If you play in HDR, Hide Unsupported LUTs hides them. You can turn that off in LUT Switcher's settings to see them, but they won't apply in HDR.",
+          "tags": [
+            "not showing",
+            "hdr"
+          ]
+        },
+        {
+          "id": "resets",
+          "q": "It goes back to the base game LUT when I load or die",
+          "a": "Install Window Utils if you're on the fallback window, that fixed it for the last player who had this. Then make sure there's nothing left from an older version.",
+          "tags": [
+            "not working"
+          ]
+        },
+        {
+          "id": "base-game-fix",
+          "q": "Where did Base Game (Fix) go?",
+          "a": "It wasn't really a LUT, it was no LUT at all. You'll find the same look in the Utility pack.",
+          "tags": [
+            "visuals"
+          ]
+        },
+        {
+          "id": "other-lut-mods",
+          "q": "Do I have to uninstall my other LUT mods?",
+          "a": "No.",
+          "tags": [
+            "conflicts",
+            "install"
+          ]
+        },
+        {
+          "id": "old-packs",
+          "q": "Can I use LUT Switcher 2 packs?",
+          "a": "No, the format's completely different. Version 3 doesn't use effect files either, so packs that did more than change colors can't come across.",
+          "tags": [
+            "conflicts"
+          ]
+        },
+        {
+          "id": "quests",
+          "q": "Why do some quests turn my LUT off?",
+          "a": "Some scenes override color grading for a moment and it comes back after. If one doesn't, send me a save file and I'll look into it.",
+          "tags": [
+            "visuals",
+            "bug reports"
+          ]
+        }
+      ]
+    },
+    "11622": {
+      "slug": "nova-lut",
+      "qs": [
+        {
+          "id": "not-in-lut-switcher",
+          "q": "Why isn't it in LUT Switcher?",
+          "a": "This page is the standalone LUT. For the switcher, get the Nova LUT pack from LUT Switcher 3's Optional files. It has every version, 4.0 included.",
+          "tags": [
+            "not showing",
+            "install"
+          ],
+          "links": [
+            {
+              "label": "LUT Switcher 3",
+              "url": "https://www.nexusmods.com/cyberpunk2077/mods/16310?tab=files"
+            }
+          ]
+        },
+        {
+          "id": "looks-different",
+          "q": "It doesn't look like your screenshots",
+          "a": "Those use Nova City 2 as well. The LUT only changes color, the weather and lighting come from Nova City.",
+          "tags": [
+            "visuals"
+          ]
+        },
+        {
+          "id": "other-luts",
+          "q": "Can I use it with other LUTs?",
+          "a": "Only one LUT shows at a time. Use LUT Switcher 3 if you want to flip between them. It works with any weather mod, as long as Nova LUT has load priority.",
+          "tags": [
+            "conflicts"
+          ]
+        },
+        {
+          "id": "reshade",
+          "q": "Is it a ReShade?",
+          "a": "No. The Cinematic Photo preset is, and that one's optional. Run the ReShade installer, select the preset and it downloads what it needs.",
+          "tags": [
+            "install"
+          ]
+        }
+      ]
+    },
+    "36560": {
+      "slug": "rewire",
+      "qs": [
+        {
+          "id": "change-cursor",
+          "q": "How do I change the cursor?",
+          "a": "Mod Settings, ReWIRE, Cursor Style. Cyberpunk looks like the game's own, Windows uses yours, and Custom loads your own files from `red4ext/plugins/ReWIRE/Cursors`.",
+          "tags": [
+            "settings"
+          ]
+        },
+        {
+          "id": "cursor-stuck",
+          "q": "The cursor style doesn't change",
+          "a": "On game version 2.51 you need 1.6.0 or newer and RED4ext 1.32 or newer. On 2.5, use 1.5.1.",
+          "tags": [
+            "not working",
+            "update"
+          ]
+        },
+        {
+          "id": "controller",
+          "q": "Does it help with a controller?",
+          "a": "No, the gamepad keeps the game's cursor.",
+          "tags": [
+            "settings"
+          ]
+        },
+        {
+          "id": "dldsr",
+          "q": "Does it fix cursor lag with DLDSR?",
+          "a": "Yes, players going from 4K down to 1080p say the lag's gone.",
+          "tags": [
+            "performance"
+          ]
+        },
+        {
+          "id": "linux",
+          "q": "Does it work on Linux?",
+          "a": "Players say yes. Cursor size and animated cursors might not. If menu buttons stop responding, alt-tab out and back in, then send me the ReWIRE log from `red4ext/logs`.",
+          "tags": [
+            "linux"
+          ]
+        },
+        {
+          "id": "uninstall",
+          "q": "How do I uninstall it?",
+          "a": "Delete `red4ext/plugins/ReWIRE`.",
+          "tags": [
+            "uninstall"
+          ]
+        }
+      ]
+    },
+    "20808": {
+      "slug": "relux",
+      "qs": [
+        {
+          "id": "which-files",
+          "q": "Which files do I need?",
+          "a": "Just the main file, it has everything. The optional files are the same areas split up, for people who only want a few. Don't install both, or you'll get doubles like an extra door in the Afterlife.",
+          "tags": [
+            "install"
+          ]
+        },
+        {
+          "id": "reimagined",
+          "q": "Do I need ReImagined?",
+          "a": "Yes, and ArchiveXL. Keep both updated for your game version.",
+          "tags": [
+            "install",
+            "update"
+          ]
+        },
+        {
+          "id": "flicker",
+          "q": "Lights or shadows flicker",
+          "a": "It's built for path tracing. Some things, like the shadows in Vik's clinic, flicker in raster and I can't fix that from here.",
+          "tags": [
+            "visuals"
+          ]
+        },
+        {
+          "id": "pitch-black",
+          "q": "This spot is pitch black",
+          "a": "Some places are dark on purpose, once the fake lights are gone. Others I missed, like the stairs behind Vik's. If it looks wrong, report it with a screenshot and the location.",
+          "tags": [
+            "too dark",
+            "bug reports"
+          ]
+        },
+        {
+          "id": "nova-city-and-luts",
+          "q": "Does it work with Nova City 2 and LUTs?",
+          "a": "Yes, it's made to go with Nova City 2, and any LUT is fine.",
+          "tags": [
+            "conflicts"
+          ]
+        },
+        {
+          "id": "game-2-5",
+          "q": "Is there a version for game version 2.5?",
+          "a": "Yes, 2.2.1 under Old files.",
+          "tags": [
+            "update"
+          ],
+          "links": [
+            {
+              "label": "Files tab",
+              "url": "https://www.nexusmods.com/cyberpunk2077/mods/20808?tab=files"
+            }
+          ]
+        }
+      ]
+    },
+    "22129": {
+      "slug": "relux-plus",
+      "qs": [
+        {
+          "id": "needs-relux",
+          "q": "Do I need ReLUX for this?",
+          "a": "No, it works on its own. It does need ReImagined, Codeware, ArchiveXL and redscript. You can run both.",
+          "tags": [
+            "install"
+          ]
+        },
+        {
+          "id": "too-bright",
+          "q": "It's way brighter than your screenshots",
+          "a": "That's usually a missing or outdated requirement. Check ReImagined and Codeware first.",
+          "tags": [
+            "visuals"
+          ]
+        }
+      ]
+    },
+    "22340": {
+      "slug": "shift",
+      "qs": [
+        {
+          "id": "camera-shake",
+          "q": "Where are the camera shake sliders?",
+          "a": "Right-click the settings button to open the developer settings.",
+          "tags": [
+            "settings"
+          ]
+        },
+        {
+          "id": "other-camera-mods",
+          "q": "Can I use it with another first person camera mod?",
+          "a": "Not really. Immersive First Person, Better Vehicle First Person and the like want the same camera. You can turn off On-Foot Camera in the settings to only use Shift in vehicles, but some of them still fight over FOV and height.",
+          "tags": [
+            "conflicts"
+          ]
+        },
+        {
+          "id": "height-resets",
+          "q": "My height or FOV keeps resetting",
+          "a": "Something else is changing the camera. Look for another camera mod, or scripts left behind by one you removed.",
+          "tags": [
+            "conflicts",
+            "settings"
+          ]
+        },
+        {
+          "id": "see-body",
+          "q": "How do I see my body when I look down?",
+          "a": "Turn on Immersive Camera in the settings, then adjust it while you're looking down. The normal sliders move the camera from wherever it's pointing, so they feel swapped when you look down.",
+          "tags": [
+            "settings"
+          ]
+        },
+        {
+          "id": "bikes",
+          "q": "Responsive Driving does nothing on my bike",
+          "a": "It's for cars. It changes how the camera reacts to hard turns at speed. Bikes have Aggressive Riding.",
+          "tags": [
+            "settings"
+          ]
+        },
+        {
+          "id": "third-person",
+          "q": "Does it work in third person?",
+          "a": "Yes, but some features are first person only. The tooltips say which.",
+          "tags": [
+            "settings"
+          ]
+        }
+      ]
+    },
+    "34858": {
+      "slug": "refract",
+      "qs": [
+        {
+          "id": "renodx",
+          "q": "I get a message about RenoDX",
+          "a": "The Discord build of RenoDX works fine, the message just shows anyway. I'm going to fix that.",
+          "tags": [
+            "conflicts"
+          ]
+        },
+        {
+          "id": "blur-begone-crash",
+          "q": "My game crashes with ReFRACT and Blur Begone together",
+          "a": "Update both. ReFRACT 1.5.2 and Blur Begone 2.6.1 fixed a GPU crash on AMD and Intel cards.",
+          "tags": [
+            "crash",
+            "update"
+          ]
+        },
+        {
+          "id": "vehicle-rt",
+          "q": "Does it work with Vehicle Interior RT and Mirrors?",
+          "a": "Yes. Use the version without its own window reflections so they don't fight.",
+          "tags": [
+            "conflicts"
+          ]
+        },
+        {
+          "id": "fps",
+          "q": "Which setting costs the most?",
+          "a": "Full, under Interior RT Reflections. Dithered keeps most of the look and costs nothing per frame. Glass RT Layer is at least as heavy as Full.",
+          "tags": [
+            "performance",
+            "settings"
+          ]
+        },
+        {
+          "id": "vr",
+          "q": "Does it work with the VR port?",
+          "a": "No, and it probably won't.",
+          "tags": [
+            "conflicts"
+          ]
+        },
+        {
+          "id": "raindrops",
+          "q": "Does it remove raindrops from car windows?",
+          "a": "No.",
+          "tags": [
+            "visuals"
+          ]
+        },
+        {
+          "id": "uninstall",
+          "q": "How do I uninstall it?",
+          "a": "Delete `red4ext/plugins/ReFRACT`. Nothing's stored in your save.",
+          "tags": [
+            "uninstall"
+          ]
+        }
+      ]
+    },
+    "8105": {
+      "slug": "blur-begone",
+      "qs": [
+        {
+          "id": "needs-refract",
+          "q": "Do I need ReFRACT or Ping?",
+          "a": "No, it works without them. ReFRACT goes well with it, just update both together.",
+          "tags": [
+            "install"
+          ]
+        },
+        {
+          "id": "still-blurry",
+          "q": "Some things are still blurry",
+          "a": "That's on purpose. Some blur hides low detail areas you don't want to see, and some can't be removed.",
+          "tags": [
+            "visuals"
+          ]
+        },
+        {
+          "id": "material-override",
+          "q": "Does it need Material and Texture Override?",
+          "a": "No.",
+          "tags": [
+            "install"
+          ]
+        }
+      ]
+    },
+    "8144": {
+      "slug": "load-begone",
+      "qs": [
+        {
+          "id": "main-menu",
+          "q": "How do I get to the main menu?",
+          "a": "Hold Esc while the game starts, or B on a controller. To stop it loading your save every time, turn off Load Last Save On Launch.",
+          "tags": [
+            "settings"
+          ]
+        },
+        {
+          "id": "recaps",
+          "q": "I want the story recaps back",
+          "a": "Turn off Skip Recap Videos in Mod Settings and restart the game.",
+          "tags": [
+            "settings"
+          ]
+        },
+        {
+          "id": "skipstartscreen",
+          "q": "Do I still need -skipStartScreen?",
+          "a": "No, Load Begone does the same thing.",
+          "tags": [
+            "install"
+          ]
+        },
+        {
+          "id": "loads-too-early",
+          "q": "The game loads before another mod is ready",
+          "a": "Add a few seconds with Load Delay.",
+          "tags": [
+            "settings"
+          ]
+        },
+        {
+          "id": "version-2",
+          "q": "I'm on version 2 and it had an installer",
+          "a": "Version 3 doesn't. It's one install, and everything's in Mod Settings.",
+          "tags": [
+            "install"
+          ]
+        },
+        {
+          "id": "uninstall",
+          "q": "How do I uninstall it?",
+          "a": "Delete whichever of these you have: `archive/pc/mod/LoadBegone.archive`, `r6/scripts/LoadBegone` and `red4ext/plugins/LoadBegone`. If you want the game's mod warning back, turn on Mod Verification under Settings, Gameplay.",
+          "tags": [
+            "uninstall"
+          ]
+        }
+      ]
+    },
+    "9209": {
+      "slug": "fx-begone",
+      "qs": [
+        {
+          "id": "still-there",
+          "q": "I turned everything on and the effects are still there",
+          "a": "On means the effect plays. Turn off the ones you don't want.",
+          "tags": [
+            "settings"
+          ]
+        },
+        {
+          "id": "one-effect",
+          "q": "An effect won't go away",
+          "a": "Turn on All Effects Off under Debug. If it's gone, it's just under another name in the list. If it's still there, let me know which one it is. Sandevistan and Kerenzikov can need a save reload.",
+          "tags": [
+            "settings",
+            "bug reports"
+          ]
+        },
+        {
+          "id": "from-version-1",
+          "q": "I'm updating from version 1",
+          "a": "Remove the old FX Begone archive files first. Version 2 is a plugin and doesn't use them.",
+          "tags": [
+            "update",
+            "install"
+          ]
+        },
+        {
+          "id": "sounds",
+          "q": "Does it remove sounds too?",
+          "a": "No, only visuals. A few sounds are tied to their effect and go with it.",
+          "tags": [
+            "sound"
+          ]
+        },
+        {
+          "id": "uninstall",
+          "q": "How do I uninstall it?",
+          "a": "Delete `red4ext/plugins/FXBegone`.",
+          "tags": [
+            "uninstall"
+          ]
+        }
+      ]
+    },
+    "29190": {
+      "slug": "nova-optics",
+      "qs": [
+        {
+          "id": "how-to-use",
+          "q": "How do I use it?",
+          "a": "Open the CET overlay, tick Enable Mod and Auto, and close it. That's all most people need.",
+          "tags": [
+            "settings"
+          ]
+        },
+        {
+          "id": "nova-city",
+          "q": "Can I use it with Nova City 2?",
+          "a": "Yes, that's what it's for.",
+          "tags": [
+            "conflicts",
+            "too dark"
+          ]
+        },
+        {
+          "id": "map-exposure",
+          "q": "The screen goes dark or bright after I close the map",
+          "a": "That's the game, not Nova Optics. Sosuine has a map mod that fixes it.",
+          "tags": [
+            "visuals"
+          ]
+        },
+        {
+          "id": "other-exposure-mods",
+          "q": "Do I still need Blind Begone or ENV Tuner Lite?",
+          "a": "No, it replaces both. Remove ENV Tuner Lite, they don't work together.",
+          "tags": [
+            "conflicts"
+          ]
+        }
+      ]
+    },
+    "23079": {
+      "slug": "env-tuner",
+      "qs": [
+        {
+          "id": "or-nova-optics",
+          "q": "ENV Tuner or Nova Optics?",
+          "a": "Nova Optics for playing. ENV Tuner is an editing tool for photos and making mods, and it can get in the way of quest visuals.",
+          "tags": [
+            "settings"
+          ],
+          "links": [
+            {
+              "label": "Nova Optics",
+              "url": "https://www.nexusmods.com/cyberpunk2077/mods/29190"
+            }
+          ]
+        },
+        {
+          "id": "brighter-nights",
+          "q": "How do I make nights brighter?",
+          "a": "Raise the minimum in the exposure area settings. If you use Nova City 2, its own Night Exposure slider is easier.",
+          "tags": [
+            "too dark",
+            "settings"
+          ]
+        }
+      ]
+    },
+    "18027": {
+      "slug": "weather-switcher",
+      "qs": [
+        {
+          "id": "lock-weather",
+          "q": "How do I keep one weather all the time?",
+          "a": "Pick it and turn on Auto Apply. It sets that weather again every time you load a save.",
+          "tags": [
+            "weather",
+            "settings"
+          ]
+        },
+        {
+          "id": "normal-weather",
+          "q": "How do I get the normal weather back?",
+          "a": "Click Reset/Resume Weather. Hold it to reset the weather completely.",
+          "tags": [
+            "weather"
+          ]
+        },
+        {
+          "id": "snow-and-tornadoes",
+          "q": "Can it do snow and tornadoes?",
+          "a": "Yes, with Torrent. Turn on Snow in Torrent and switch to a rainy weather. Tornadoes only touch down in the Badlands, during storms.",
+          "tags": [
+            "weather"
+          ]
+        },
+        {
+          "id": "blocky-clouds",
+          "q": "My clouds are blocky",
+          "a": "Check Volumetric Clouds in the game's graphics settings. It's probably on low.",
+          "tags": [
+            "visuals"
+          ]
+        }
+      ]
+    },
+    "26589": {
+      "slug": "window-utils",
+      "qs": [
+        {
+          "id": "not-snapping",
+          "q": "Other mods' windows don't snap to the grid",
+          "a": "Turn on Override All Windows. It needs RED4ext.",
+          "tags": [
+            "settings"
+          ]
+        },
+        {
+          "id": "missing-tabs",
+          "q": "I turned a mod off and all its tabs disappeared",
+          "a": "That's a CET bug with docked windows. Deleting `layout.ini` in `bin/x64/plugins/cyber_engine_tweaks` resets every window.",
+          "tags": [
+            "not showing"
+          ]
+        },
+        {
+          "id": "lut-switcher",
+          "q": "Do I need it for LUT Switcher?",
+          "a": "LUT Switcher opens a basic window without it, but install it. You get the full window, and it's fixed LUTs not sticking.",
+          "tags": [
+            "install"
+          ]
+        }
+      ]
+    },
+    "26524": {
+      "slug": "garage-manager",
+      "qs": [
+        {
+          "id": "garage-and-xutils",
+          "q": "Where did Garage and XUtils go?",
+          "a": "I hid their pages while I finish the next version. They aren't abandoned.",
+          "tags": [
+            "update"
+          ]
+        },
+        {
+          "id": "wont-open",
+          "q": "The Garage Manager window won't open",
+          "a": "Check that Vehicle Core and everything it requires are installed, TweakXL is the easy one to miss. If they are, the window might be off screen, so use Rescue all windows in Window Switcher or delete `layout.ini` in `bin/x64/plugins/cyber_engine_tweaks`.",
+          "tags": [
+            "not showing"
+          ]
+        },
+        {
+          "id": "vanilla-cars",
+          "q": "Can I customize vanilla cars?",
+          "a": "Not yet. It's planned for after Garage 2.0.",
+          "tags": [
+            "settings"
+          ]
+        }
+      ]
+    },
+    "34933": {
+      "slug": "ping",
+      "qs": [
+        {
+          "id": "mod-settings-version",
+          "q": "It says I need a newer Mod Settings",
+          "a": "Get the latest Mod Settings from its Nexus page. Ping's search needs it.",
+          "tags": [
+            "update"
+          ]
+        },
+        {
+          "id": "quickhack",
+          "q": "Is this about the Ping quickhack?",
+          "a": "No, it adds a search bar and a live panel to the settings menus.",
+          "tags": [
+            "settings"
+          ]
+        },
+        {
+          "id": "live-panel",
+          "q": "How do I open the live panel?",
+          "a": "Press Page Down on a settings page. F4 opens Mod Settings from anywhere. You can change both under Mod Settings, Ping.",
+          "tags": [
+            "settings"
+          ]
+        },
+        {
+          "id": "uninstall",
+          "q": "How do I uninstall it?",
+          "a": "Delete `r6/scripts/Ping`.",
+          "tags": [
+            "uninstall"
+          ]
+        }
+      ]
+    },
+    "34592": {
+      "slug": "the-grid",
+      "qs": [
+        {
+          "id": "blackout-stuck",
+          "q": "The blackout won't end",
+          "a": "Turn on Restore Fuses under Debug in Mod Settings.",
+          "tags": [
+            "bug reports",
+            "settings"
+          ]
+        },
+        {
+          "id": "lamp-lighter",
+          "q": "I'm coming from The Lamp Lighter",
+          "a": "Delete `bin/x64/plugins/cyber_engine_tweaks/mods/TheLampLighter-StreetlampTimeScale` first.",
+          "tags": [
+            "install",
+            "update"
+          ]
+        },
+        {
+          "id": "uninstall",
+          "q": "Is there anything to do before I uninstall it?",
+          "a": "Only if you used the experimental blackout settings. Turn on Restore Fuses, save, then remove it. Fuse power gets stored in your save.",
+          "tags": [
+            "uninstall"
+          ]
+        }
+      ]
+    },
+    "9215": {
+      "slug": "preem-scanner",
+      "qs": [
+        {
+          "id": "green-tint",
+          "q": "I only want the green tint gone",
+          "a": "Get the No Tint file. It leaves the rest of the scanner alone.",
+          "tags": [
+            "install",
+            "visuals"
+          ]
+        },
+        {
+          "id": "red-lines",
+          "q": "There are red lines in the Vanilla HUD version",
+          "a": "Those are the game's own scanlines. I didn't add them.",
+          "tags": [
+            "visuals"
+          ]
+        },
+        {
+          "id": "lut-switcher",
+          "q": "LUT Switcher changes my scanner's colors",
+          "a": "It overrides the scanner's LUT, so whatever you pick there wins.",
+          "tags": [
+            "conflicts"
+          ]
+        }
+      ]
+    },
+    "25633": {
+      "slug": "preem-mirrors",
+      "qs": [
+        {
+          "id": "bald",
+          "q": "My character is bald or headless in mirrors",
+          "a": "That's how the game draws V in reflections, and I can't fix it from here. If you use a multicolored hair mod, that can make you bald in reflections too.",
+          "tags": [
+            "visuals"
+          ]
+        },
+        {
+          "id": "no-reflection",
+          "q": "This mirror doesn't reflect",
+          "a": "I haven't covered all of them. Send me the location with Weather Switcher's copy button.",
+          "tags": [
+            "bug reports"
+          ]
+        }
+      ]
+    },
+    "14025": {
+      "slug": "nova-traffic",
+      "qs": [
+        {
+          "id": "which-version",
+          "q": "Which version should I get?",
+          "a": "Customizable if you want to pick cars in game from the CET overlay. Simple if you'd rather use json files.",
+          "tags": [
+            "install"
+          ]
+        },
+        {
+          "id": "crash",
+          "q": "It crashes when I load a save",
+          "a": "Some car swaps do that. Restart and try again. If it keeps happening, take out the last modded car you added.",
+          "tags": [
+            "crash"
+          ]
+        },
+        {
+          "id": "add-cars",
+          "q": "How do I add modded cars?",
+          "a": "In the Customizable version, use the two tabs in its CET window. In Simple, put a json file in the `community` or `custom` folder. The mod page has examples.",
+          "tags": [
+            "settings"
+          ]
+        }
+      ]
+    },
+    "14211": {
+      "slug": "nova-crowds",
+      "qs": [
+        {
+          "id": "which-version",
+          "q": "Which version should I get?",
+          "a": "Customizable, it's a lot more stable. The main version has more kinds of people in it. Uninstall one completely before you switch to the other.",
+          "tags": [
+            "install"
+          ]
+        },
+        {
+          "id": "wrong-voice",
+          "q": "People have the wrong voice",
+          "a": "Known issue with the main version. Customizable avoids it unless you add your own characters.",
+          "tags": [
+            "sound"
+          ]
+        },
+        {
+          "id": "amm-crash",
+          "q": "It crashes and I use AMM",
+          "a": "Try removing your AMM custom appearances. Some of them do that.",
+          "tags": [
+            "crash",
+            "conflicts"
+          ]
+        }
+      ]
+    },
+    "21912": {
+      "slug": "conflict-begone",
+      "qs": [
+        {
+          "id": "glitching",
+          "q": "Why is my screen glitching?",
+          "a": "You've got a conflict, and that's how it tells you. Open its window in the CET overlay, see which mods clash and keep one.",
+          "tags": [
+            "conflicts",
+            "visuals"
+          ]
+        },
+        {
+          "id": "zero-conflicts",
+          "q": "It says 0 conflicts, but I have some",
+          "a": "It only knows my mods and the ones people have added lists for, and only `.archive` files. It can't spot script or CET conflicts.",
+          "tags": [
+            "conflicts"
+          ]
+        }
+      ]
+    },
+    "12269": {
+      "slug": "trash-begone",
+      "qs": [
+        {
+          "id": "floating-things",
+          "q": "Things are floating or missing",
+          "a": "The game reuses trash models all over the place, so removing them leaves gaps, and you can still bump into some of it. I don't recommend it for a normal playthrough.",
+          "tags": [
+            "visuals"
+          ]
+        }
+      ]
+    },
+    "15725": {
+      "slug": "blind-begone",
+      "qs": [
+        {
+          "id": "nova-city",
+          "q": "Does Blind Begone work with Nova City 2?",
+          "a": "No. Both change the game's ENV, so only one can load. Conflict Begone warns you in game if both are installed.",
+          "tags": [
+            "conflicts"
+          ]
+        },
+        {
+          "id": "other-weather-mods",
+          "q": "Is there one that works with any weather mod?",
+          "a": "Yes, Nova Optics. It replaces this one.",
+          "tags": [
+            "conflicts"
+          ],
+          "links": [
+            {
+              "label": "Nova Optics",
+              "url": "https://www.nexusmods.com/cyberpunk2077/mods/29190"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+---
+interface Props {
+  paths: string[];
+  /** Folders that belong to the mod, so they can go as a whole */
+  wipe?: string[];
+}
+const { paths, wipe = [] } = Astro.props;
+
+type Dir = Map<string, Dir>;
+const root: Dir = new Map();
+for (const p of paths) {
+  let at = root;
+  for (const part of p.split('/')) {
+    if (!at.has(part)) at.set(part, new Map());
+    at = at.get(part)!;
+  }
+}
+
+const rows: { name: string; depth: number; file: boolean; gone: boolean; whole: boolean }[] = [];
+function walk(dir: Dir, parent: string, depth: number, gone: boolean) {
+  for (let [name, kids] of dir) {
+    let path = parent + name;
+    // Folders with one folder in them share a row, or the CET path runs off a phone
+    while (!wipe.includes(path) && kids.size === 1 && [...kids.values()][0].size) {
+      const [next, inner] = [...kids][0];
+      name += `/${next}`;
+      path += `/${next}`;
+      kids = inner;
+    }
+    const whole = wipe.includes(path);
+    const file = !kids.size;
+    rows.push({ name, depth, file, whole, gone: gone || whole || file });
+    walk(kids, `${path}/`, depth + 1, gone || whole);
+  }
+}
+walk(root, '', 0, false);
+---
+<ul class="tree">
+  {rows.map((r) => (
+    <li class:list={[r.gone && 'is-gone']} style={`--depth: ${r.depth}`}>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        {r.file ? <path d="M6 3h8l4 4v14H6zM14 3v4h4"></path> : <path d="M3 6h6l2 3h10v10H3z"></path>}
+      </svg>
+      <span class="tree__name">{r.name.split('/').map((part, i) => <>{i > 0 && <>/<wbr /></>}{part}</>)}</span>
+      {r.whole && <span class="tree__tag hud">WHOLE FOLDER</span>}
+      {r.gone && !r.whole && <span class="sr">(delete)</span>}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .tree { margin: 0; padding: 14px 16px; list-style: none; background: #101010; font: 13px/1.5 ui-monospace, Consolas, monospace; color: var(--dim); }
+  .tree li { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0 4px calc(var(--depth) * 18px); }
+  .tree svg { flex: none; margin-top: 2px; }
+  .tree__name { min-width: 0; overflow-wrap: anywhere; }
+  .tree .is-gone { color: #ff8d9b; }
+  .tree__tag { flex: none; padding: 1px 6px; background: var(--red); color: #fff; font-size: 11px; line-height: 1.5; letter-spacing: 0.12em; }
+</style>
