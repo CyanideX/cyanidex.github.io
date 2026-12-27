@@ -55,7 +55,7 @@
     }
   ],
   "conflicts": {
-    "file": "../ConflictBegone/conflicts/cyanidex.json",
+    "file": "../ConflictBegone/red4ext/plugins/ConflictBegone/conflicts/cyanidex.json",
     "groups": {
       "env": {
         "label": "Weather and lighting",
@@ -90,6 +90,10 @@
       "ads": {
         "label": "Ads",
         "why": "These replace the same ads."
+      },
+      "conflictbegone": {
+        "label": "Conflict Begone",
+        "why": "Two versions of the same mod."
       }
     }
   },

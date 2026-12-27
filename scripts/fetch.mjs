@@ -145,7 +145,7 @@ async function conflicts() {
   const file = path.resolve(ROOT, site.conflicts.file);
   const text = await readFile(file, 'utf8').catch((e) => { throw e.code === 'ENOENT' ? new Error(`No Conflict Begone list at ${file}`) : e; });
   const raw = JSON.parse(text);
-  const entries = Object.entries(raw.mods).map(([name, v]) => ({ name, tags: [v].flat().filter((x) => !x.includes('.')) }));
+  const entries = Object.entries(raw.mods).map(([name, v]) => ({ name, tags: [v].flat().filter((x) => !/[./]/.test(x)) }));
   return { entries, pairs: raw.conflicts ?? [], exceptions: raw.exceptions ?? [] };
 }
 
