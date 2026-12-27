@@ -52,9 +52,20 @@ It shows each step while it publishes, then waits for the live site to have the 
 Asks people which game version they're on and which mods they want backported. A small card shows on every page until they vote or close it, and the results are on `/poll/`.
 
 - `data/poll.json` has the versions, the versions I'd backport to and the mods on offer, by Nexus id. Set `open` to false to stop voting and leave the results up. A new `id` starts a new poll at zero.
-- GitHub Pages can't store votes, so they go to a small Cloudflare Worker in `poll/`, on the free plan. `npm run poll:deploy` sends it up and prints its address, which goes in `api` in `data/poll.json`. While that's empty the site doesn't show the poll at all. It only needs deploying again when `poll/` changes.
+- GitHub Pages can't store votes, so they go to a small Cloudflare Worker in `poll/`, on the free plan. Its address is `api` in `data/poll.json`, and while that's empty the site doesn't show the poll at all.
 - One vote per person, no login. The browser remembers its vote and can change it. Private windows and cleared cookies get caught by IP and browser version, with 5 votes at most from one IP. A VPN still gets around it. IPs are scrambled before they're saved.
 - To try it on this PC, run `npm run poll:dev`, then `npm run dev` with `POLL_API` set to `http://localhost:8787`. Those votes stay local.
+
+### Setting up Cloudflare
+
+Once, about five minutes. It's free and doesn't need a card.
+
+1. Make an account at `https://dash.cloudflare.com/sign-up` and click the link in the email they send. It won't deploy until the email is verified.
+2. In the site folder, run `npm run poll:deploy`. The browser opens, sign in and press Allow.
+3. It asks to register a workers.dev subdomain. Say yes and pick a name, like `cyanidex`. It's public, so no real names.
+4. When it says "It works", commit `data/poll.json` and publish.
+
+After that it runs by itself. Only run `npm run poll:deploy` again if something in `poll/` changes, votes are kept.
 
 ## Winter
 

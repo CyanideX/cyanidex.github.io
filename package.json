@@ -9,7 +9,7 @@
     "build": "astro build",
     "publish": "node scripts/publish.mjs",
     "poll:dev": "npx wrangler@4 dev --config poll/wrangler.jsonc --port 8787 --var SITE:http://localhost:4321",
-    "poll:deploy": "npx wrangler@4 deploy --config poll/wrangler.jsonc",
+    "poll:deploy": "node scripts/poll.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },
