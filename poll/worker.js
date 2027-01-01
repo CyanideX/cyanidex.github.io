@@ -79,8 +79,9 @@ export class Votes extends DurableObject {
       counts.versions[version] = n;
       counts.total += n;
     }
-    const wanted = this.sql.exec('SELECT target, m.value AS id, COUNT(*) AS n FROM votes, json_each(votes.mods) AS m WHERE poll = ? GROUP BY target, id', poll);
-    for (const { target, id, n } of wanted) (counts.backports[target] ??= {})[id] = n;
+    // json_each has its own id column, the spot in the list, so GROUP BY id counts the wrong thing
+    const wanted = this.sql.exec('SELECT target, m.value AS mod_id, COUNT(*) AS n FROM votes, json_each(votes.mods) AS m WHERE poll = ? GROUP BY target, mod_id', poll);
+    for (const { target, mod_id, n } of wanted) (counts.backports[target] ??= {})[mod_id] = n;
     this.last = { poll, counts };
     return counts;
   }
