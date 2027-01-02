@@ -10,17 +10,17 @@ const REMOTE = `refs/remotes/origin/${BRANCH}`;
 // Pages caches HTML for 10 minutes and browsers can hold it longer. An old page still asks for the
 // old hashed CSS and JS, so those stay this long after a build stops using them or it loads unstyled
 const KEEP_DAYS = 14;
-const ASSETS = '_astro';
-const LEDGER = `${ASSETS}/.retired.json`;
+const ASSETS = ['_astro', 'minecraft/_astro'];
+const LEDGER = '_astro/.retired.json';
 
 const git = (args, { cwd = root, input, env } = {}) =>
   execFileSync('git', args, { cwd, input, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, GIT_TERMINAL_PROMPT: '0', ...env } }).trim();
 const step = (text) => console.log(`> ${text}`);
 
 class ChildFailed extends Error {}
-function node(script, args = []) {
+function node(script, args = [], cwd = root) {
   try {
-    execFileSync(process.execPath, [path.join(root, script), ...args], { cwd: root, stdio: 'inherit' });
+    execFileSync(process.execPath, [path.join(root, script), ...args], { cwd, stdio: 'inherit' });
   } catch {
     // It already printed why
     throw new ChildFailed(`${script} stopped`);
@@ -41,8 +41,8 @@ function commitSite(old, source) {
     // Names this exact build. The admin asks the live site for it to know the publish has landed
     const id = git(['write-tree'], { env });
 
-    const fresh = new Set(readdirSync(path.join(dist, ASSETS)).map((f) => `${ASSETS}/${f}`));
-    const before = old ? git(['ls-tree', '-r', '-z', old, `${ASSETS}/`]).split('\0').filter(Boolean) : [];
+    const fresh = new Set(ASSETS.flatMap((dir) => readdirSync(path.join(dist, dir)).map((f) => `${dir}/${f}`)));
+    const before = old ? git(['ls-tree', '-r', '-z', old, ...ASSETS.map((dir) => `${dir}/`)]).split('\0').filter(Boolean) : [];
     const had = before.some((l) => l.endsWith(`\t${LEDGER}`)) ? JSON.parse(git(['show', `${old}:${LEDGER}`])) : {};
     const now = Date.now();
     const retired = {};
@@ -50,7 +50,7 @@ function commitSite(old, source) {
     for (const line of before) {
       const file = line.slice(line.indexOf('\t') + 1);
       if (file === LEDGER || fresh.has(file)) continue;
-      const name = file.slice(ASSETS.length + 1);
+      const name = path.posix.basename(file);
       const since = had[name] ?? now;
       if (now - since > KEEP_DAYS * 864e5) continue;
       retired[name] = since;
@@ -72,10 +72,13 @@ function commitSite(old, source) {
 }
 
 try {
-  step('Getting the latest from Nexus and GOG');
+  step('Getting the latest from Nexus, GOG and CurseForge');
   node('scripts/fetch.mjs');
+  node('minecraft/scripts/fetch.mjs');
   step('Building the site');
   node('node_modules/astro/bin/astro.mjs', ['build']);
+  step('Building the Minecraft site');
+  node('node_modules/astro/bin/astro.mjs', ['build'], path.join(root, 'minecraft'));
 
   step('Sending it to GitHub');
   // Where the build used to be staged. Nothing needs it now, so it doesn't matter if this fails

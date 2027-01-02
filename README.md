@@ -8,13 +8,15 @@ It's a static Astro site that I build and publish from my PC. Every publish pull
 
 ```
 npm install
-npm run fetch    # mods from Nexus, the game version from GOG, header images
+npm run fetch    # mods from Nexus and CurseForge, the game version from GOG, header images
 npm run dev      # local copy at http://localhost:4321
 npm run build    # the finished site in dist/
 npm run publish  # fetch, build and push it live
 ```
 
 Run `fetch` once before anything else. What it downloads lives in `src/data/gen/` and `src/assets/mods/`, and git ignores both.
+
+My Minecraft mods and packs have their own site in `minecraft/`, which goes live at `/minecraft/`. It has its own README, and `build` and `publish` do both sites. If either one fails to build, nothing goes out.
 
 ## The files I actually edit
 
@@ -73,7 +75,7 @@ It snows from December 1 to January 7. Snow piles up on cards, buttons and title
 
 ## Publishing
 
-There are no GitHub Actions. `npm run publish` fetches the latest from Nexus and GOG, builds the site and pushes the finished files to the `gh-pages` branch, which GitHub Pages serves as-is. The admin runs it after every save, and its Publish button works with nothing changed too, to pick up new versions and stats. If Nexus or GOG is down, or the Conflict Begone list isn't there, the last copy goes out and the admin says so.
+There are no GitHub Actions. `npm run publish` fetches the latest from Nexus, GOG and CurseForge, builds both sites and pushes the finished files to the `gh-pages` branch, which GitHub Pages serves as-is. The admin runs it after every save, and its Publish button works with nothing changed too, to pick up new versions and stats. If Nexus, GOG or CurseForge is down, or the Conflict Begone list isn't there, the last copy goes out and the admin says so.
 
 Each publish also puts up a `build.json` with an id for that build, which is how the admin knows it's live.
 

@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/titles/cyanidex-white.webp';
+import { href, PAGES, site } from '../lib/data';
+---
+<footer>
+  <div class="c">
+    <Image src={logo} alt="CyanideX" width={680} />
+    <div>
+      <p class="hud">SITE</p>
+      <a href={href()}>Home</a>
+      {PAGES.map((p) => <a href={href(`${p.key}/`)}>{p.label}</a>)}
+    </div>
+    <div>
+      <p class="hud">ELSEWHERE</p>
+      {site.links.map((l) => <a href={l.url}>{l.label}</a>)}
+    </div>
+  </div>
+  <p class="le">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+</footer>

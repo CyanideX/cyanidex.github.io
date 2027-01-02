@@ -1,0 +1,38 @@
+---
+import Tags from './Tags.astro';
+import { compact, date, LABEL, pictures, type Mod } from '../lib/data';
+
+interface Props { mod: Mod }
+const { mod: m } = Astro.props;
+const pics = await pictures(m);
+const first = m.pack && pics.length > 1 ? 1 : 0;
+---
+<template data-details={m.id}>
+  <div class="bar hud"><span>{m.pack ? 'PACK' : 'MOD'} // {m.name.toUpperCase()}</span><button type="button" data-close aria-label="Close details">×</button></div>
+  <button type="button" class="shot" data-view aria-label="View larger"><img src={pics[first].panel} class:list={[pics[first].wide && 'w']} alt={m.name}></button>
+  <div class="gal" hidden={pics.length < 2}>
+    {pics.map((p, i) => (
+      <button type="button" data-panel={p.panel} data-full={p.full} data-wide={p.wide ? '' : undefined} aria-current={i === first ? 'true' : undefined} aria-label={`Picture ${i + 1}`}><img src={p.small} alt="" width="92" height="52" loading="lazy"></button>
+    ))}
+  </div>
+  <div class="db">
+    <h2>{m.name}</h2>
+    {m.state && <p class="fl hud" data-s={m.state}>{LABEL[m.state]}</p>}
+    {m.state !== 'soon' && (
+      <dl>
+        <div><dt>VERSION</dt><dd>{m.version}</dd></div>
+        {m.downloads > 0 && <div><dt>DOWNLOADS</dt><dd>{compact(m.downloads)}</dd></div>}
+        <div><dt>UPDATED</dt><dd>{date(m.updated!)}</dd></div>
+      </dl>
+    )}
+    <p class="p">{m.line}</p>
+    <div><p class="lb">{m.pack ? 'MADE FOR' : 'LOADER AND MINECRAFT'}</p><Tags mod={m} /></div>
+    <div><p class="lb">NEEDS</p><p class="p">{m.needs ?? 'Nothing else. Drop it in and play.'}</p></div>
+    {m.state !== 'soon' && (
+      <div>
+        {m.curseforge && <a class="btn" href={`https://www.curseforge.com/minecraft/${m.curseforge}`}>CurseForge</a>}
+        {m.modrinth && <a class="btn line" href={`https://modrinth.com/${m.modrinth}`}>Modrinth</a>}
+      </div>
+    )}
+  </div>
+</template>

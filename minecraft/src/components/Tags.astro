@@ -1,0 +1,7 @@
+---
+import type { Mod } from '../lib/data';
+
+interface Props { mod: Mod }
+const { mod } = Astro.props;
+---
+<span class="tags"><span class="l">{mod.loader}</span>{mod.minecraft.map((v) => <span>{v}</span>)}</span>

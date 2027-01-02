@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Details from '../components/Details.astro';
+import modsTitle from '../assets/titles/mods.webp';
+import packsTitle from '../assets/titles/packs.webp';
+import upcomingTitle from '../assets/titles/upcoming.webp';
+import { all, LABEL, PAGES, tally, type Mod, type PageKey } from '../lib/data';
+
+export const getStaticPaths = () => PAGES.map((p) => ({ params: { page: p.key }, props: p }));
+const { key, label } = Astro.props as { key: PageKey; label: string };
+
+const title = { mods: modsTitle, packs: packsTitle, upcoming: upcomingTitle }[key];
+const type = key === 'packs' ? 'Packs' : '';
+const state = key === 'upcoming' ? 'soon' : '';
+const shown = (m: Mod) => (!type || m.type === type) && (!state || m.state === state);
+
+const types = [...new Set(all.map((m) => m.type))];
+const versions = [...new Set(all.flatMap((m) => m.minecraft))].sort((a, b) => b.localeCompare(a, 'en', { numeric: true }));
+const loaders = [...new Set(all.filter((m) => !m.pack).map((m) => m.loader))];
+const chips = [['', 'All'], ['new', 'New'], ['updated', 'Updated'], ['soon', 'Upcoming']];
+const sorts = [['downloads', 'Popular'], ['updated', 'Updated'], ['name', 'A to Z']];
+const cards = [...all].sort((a, b) => b.downloads - a.downloads);
+---
+<Base title={`${label} // CyanideX Minecraft`} active={key}>
+  <section class="band">
+    <p class="hud">{tally}</p>
+    <h1><Image src={title} alt={label} loading="eager" quality={90} /></h1>
+  </section>
+  <div class="wrap tools">
+    <div class="row">
+      <input id="search" type="search" aria-label="Search" placeholder="Search" autocomplete="off">
+      <select id="type" aria-label="Type">
+        <option value="">All types ({all.length})</option>
+        {types.map((t) => <option value={t} selected={t === type}>{t} ({all.filter((m) => m.type === t).length})</option>)}
+      </select>
+      <select id="minecraft" aria-label="Minecraft version"><option value="">Any Minecraft</option>{versions.map((v) => <option>{v}</option>)}</select>
+      <select id="loader" aria-label="Loader"><option value="">Any loader</option>{loaders.map((l) => <option>{l}</option>)}</select>
+      <div class="seg" role="group" aria-label="Sort">{sorts.map(([k, l], i) => <button type="button" data-sort={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}</div>
+    </div>
+    <div class="chips" role="group" aria-label="Status">
+      {chips.map(([k, l]) => <button type="button" data-state={k} data-s={k} aria-pressed={k === state ? 'true' : 'false'}>{l}<b>{all.filter((m) => !k || m.state === k).length}</b></button>)}
+    </div>
+  </div>
+  <div class="wrap br" id="browser">
+    <div class="g3" id="grid">{cards.map((m) => <Card mod={m} button hidden={!shown(m)} />)}</div>
+    <p class="none" id="none" hidden>Nothing matches. Try fewer filters.</p>
+    <aside class="det" id="details" aria-label="Details" hidden></aside>
+  </div>
+  {all.map((m) => <Details mod={m} />)}
+  <dialog id="viewer" aria-label="Screenshot">
+    <img alt="">
+    <div><p></p><button type="button" class="btn line s" data-step="-1">Back</button><button type="button" class="btn line s" data-step="1">Next</button><button type="button" class="btn s" data-done>Close</button></div>
+  </dialog>
+</Base>
+
+<script>
+  import '../scripts/list';
+</script>

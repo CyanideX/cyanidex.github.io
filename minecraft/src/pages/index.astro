@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import hero from '../assets/hero.jpg';
+import logo from '../assets/titles/cyanidex.webp';
+import { fresh, href, mods, packs, showcase, tally, upcoming } from '../lib/data';
+
+const tiles = [
+  { to: 'mods/', n: mods.length, name: 'Mods', text: 'Every Minecraft mod I make, with versions and what each one needs.' },
+  { to: 'packs/', n: packs.length, name: 'Packs', text: 'Unity, and everything that goes with it.' },
+  { to: 'upcoming/', n: upcoming.length, name: 'Upcoming', text: 'What I’m working on next.' }
+].filter((t) => t.n);
+const browse = mods.length ? 'mods' : 'packs';
+const sections = [
+  { title: 'Showcase', list: showcase, more: [browse + '/', 'All ' + browse] },
+  { title: 'New and updated', list: fresh },
+  { title: 'Coming soon', list: upcoming.slice(0, 6), more: ['upcoming/', 'All upcoming'] }
+].filter((s) => s.list.length);
+---
+<Base title="CyanideX // Minecraft" over>
+  <section class="hero" aria-label="Welcome">
+    <div class="ph"><Image src={hero} alt="" widths={[1280, 1920, 2560, 3840]} sizes="(max-width: 860px) 1280px, max(100vw, clamp(1908px, 159vw, 2544px))" quality={82} loading="eager" fetchpriority="high" /></div>
+    <div class="tx">
+      <p class="kick hud">{tally}</p>
+      <h1><Image src={logo} alt="CyanideX" widths={[660, 1100]} sizes="660px" quality={90} loading="eager" /></h1>
+      <p class="sub">Mods and packs for Minecraft</p>
+      <div class="cta">
+        {upcoming.length > 0 && <a class="btn line" href={href('upcoming/')}>Coming soon</a>}
+        <a class="btn" href={href(`${browse}/`)}>Browse {browse}</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block">
+    <h2 class="h2">Where to?</h2>
+    <div class="g3">
+      {tiles.map((t, i) => (
+        <a class="por cut" href={href(t.to)}><span class="n hud">0{i + 1}</span><b>{t.n}</b><strong>{t.name}</strong><span>{t.text}</span></a>
+      ))}
+    </div>
+  </section>
+  {sections.map(({ title, list, more }) => (
+    <section class="wrap block">
+      <div class="head"><h2 class="h2">{title}</h2>{more && <a class="btn line s" href={href(more[0])}>{more[1]}</a>}</div>
+      <div class:list={['g3', list.length === 1 && 'one', list.length === 2 && 'two']}>{list.map((m) => <Card mod={m} wide={list.length === 1} />)}</div>
+    </section>
+  ))}
+</Base>

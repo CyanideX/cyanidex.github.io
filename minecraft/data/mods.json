@@ -1,0 +1,244 @@
+[
+  {
+    "id": "unity",
+    "name": "Unity",
+    "place": "showcase",
+    "type": "Packs",
+    "loader": "Resource pack",
+    "minecraft": ["1.21.1", "26.3", "26.4"],
+    "line": "Realistic tones and random block variants that make Minecraft feel a little more organic.",
+    "version": "3.0.0",
+    "released": "2014-07-06",
+    "updated": "2026-12-31",
+    "curseforge": "texture-packs/unity"
+  },
+  {
+    "id": "unity-modded",
+    "name": "Unity: Modded",
+    "place": "listed",
+    "type": "Packs",
+    "loader": "Resource pack",
+    "minecraft": ["1.16.5", "1.18.2", "1.19.2"],
+    "line": "Unity textures for a pile of other people’s mods.",
+    "needs": "Best with Unity",
+    "version": "1.3.0",
+    "released": "2019-11-06",
+    "updated": "2022-09-02",
+    "curseforge": "texture-packs/unity-modded"
+  },
+  {
+    "id": "unity-extras",
+    "name": "Unity: Extras",
+    "place": "listed",
+    "type": "Packs",
+    "loader": "Resource pack",
+    "minecraft": ["1.16.5", "1.18.2", "1.21.1", "26.3", "26.4"],
+    "line": "Connected textures, overlays, random mobs and a custom sky.",
+    "needs": "Unity and OptiFine",
+    "version": "3.0.0",
+    "released": "2020-07-24",
+    "updated": "2026-12-31",
+    "curseforge": "texture-packs/unity-extras"
+  },
+  {
+    "id": "unity-pbr",
+    "name": "Unity: PBR",
+    "place": "listed",
+    "type": "Packs",
+    "loader": "Resource pack",
+    "minecraft": ["1.16.5", "1.18.2"],
+    "line": "Shiny metal, rough stone and glowing ores for shaders that support them.",
+    "needs": "Unity and a PBR shader",
+    "version": "0.5.0",
+    "released": "2019-10-03",
+    "updated": "2022-04-15",
+    "curseforge": "texture-packs/unity-pbr"
+  },
+  {
+    "id": "unity-dark",
+    "name": "Unity: Dark Edition",
+    "place": "listed",
+    "type": "Packs",
+    "loader": "Resource pack",
+    "minecraft": ["1.20.4", "1.21.1", "26.3", "26.4"],
+    "line": "Dark menus, inventories and loading screen. Easier on the eyes.",
+    "needs": "Nothing else, but it’s best with Unity",
+    "version": "3.0.0",
+    "released": "2019-11-06",
+    "updated": "2026-12-31",
+    "curseforge": "texture-packs/unity-dark-edition"
+  },
+  {
+    "id": "hardlight",
+    "name": "Hardlight",
+    "place": "upcoming",
+    "type": "Tech",
+    "loader": "NeoForge",
+    "minecraft": ["1.21.1"],
+    "line": "Force fields powered by Mekanism. Nothing gets placed, so pipes and belts run straight through.",
+    "needs": "Mekanism"
+  },
+  {
+    "id": "journal",
+    "name": "Journal",
+    "place": "upcoming",
+    "type": "Survival",
+    "loader": "NeoForge",
+    "minecraft": ["26.3"],
+    "line": "Someone was here before you. They didn’t make it, but their journal did."
+  },
+  {
+    "id": "undead",
+    "name": "Undead",
+    "place": "upcoming",
+    "type": "Creatures",
+    "loader": "NeoForge",
+    "minecraft": ["26.3"],
+    "line": "Everything that dies can come back, as a zombie or as a skeleton."
+  },
+  {
+    "id": "mischief",
+    "name": "Mischief",
+    "place": "upcoming",
+    "type": "Survival",
+    "loader": "NeoForge",
+    "minecraft": ["26.3"],
+    "line": "A pack of small, fun things. TNT without the fuse is one of them."
+  },
+  {
+    "id": "dreamland",
+    "name": "Dreamland",
+    "place": "upcoming",
+    "type": "Worlds",
+    "loader": "NeoForge",
+    "minecraft": ["1.21.1", "26.3"],
+    "line": "Fall asleep, and sometimes you wake up somewhere that only looks like home."
+  },
+  {
+    "id": "outskirts",
+    "name": "Outskirts",
+    "place": "upcoming",
+    "type": "Worlds",
+    "loader": "NeoForge",
+    "minecraft": ["1.21.1"],
+    "line": "Better villages with a square, a market, a tavern, a farm and a bank. No two streets look the same."
+  },
+  {
+    "id": "threshold",
+    "name": "Threshold",
+    "place": "upcoming",
+    "type": "Worlds",
+    "loader": "NeoForge",
+    "minecraft": ["1.21.1"],
+    "line": "See through portals and walk between dimensions without a loading screen."
+  },
+  {
+    "id": "retrogeneration",
+    "name": "Retrogeneration",
+    "place": "upcoming",
+    "type": "Worlds",
+    "loader": "NeoForge",
+    "minecraft": ["1.21.1"],
+    "line": "Puts the ores of new mods into land you’ve already explored."
+  },
+  {
+    "id": "shapeshifter",
+    "name": "Shapeshifter",
+    "place": "upcoming",
+    "type": "Creatures",
+    "loader": "NeoForge",
+    "minecraft": ["1.21.1", "26.3"],
+    "line": "Learn the creatures of Minecraft and become them, from silverfish to the Ender Dragon."
+  },
+  {
+    "id": "prowl",
+    "name": "Prowl",
+    "place": "upcoming",
+    "type": "Creatures",
+    "loader": "NeoForge",
+    "minecraft": ["1.21.1", "26.3"],
+    "line": "Mobs that hunt you instead of just turning up. They have to see, hear or smell you first."
+  },
+  {
+    "id": "exo",
+    "name": "EXO",
+    "place": "upcoming",
+    "type": "Tech",
+    "loader": "NeoForge",
+    "minecraft": ["26.3"],
+    "line": "Powered armor you build, charge and make your own.",
+    "needs": "A mod that makes energy"
+  },
+  {
+    "id": "perimeter",
+    "name": "Perimeter",
+    "place": "upcoming",
+    "type": "Tech",
+    "loader": "NeoForge",
+    "minecraft": ["1.21.1", "26.3"],
+    "line": "Detectors that notice mobs, turrets that deal with them, and cameras to watch from the sofa."
+  },
+  {
+    "id": "thrive",
+    "name": "Thrive",
+    "place": "upcoming",
+    "type": "Survival",
+    "loader": "NeoForge",
+    "minecraft": ["1.21.1", "26.3"],
+    "line": "Your hearts come back by themselves, and food makes you better at things."
+  },
+  {
+    "id": "slumber",
+    "name": "Slumber",
+    "place": "upcoming",
+    "type": "Survival",
+    "loader": "NeoForge",
+    "minecraft": ["1.21.1"],
+    "line": "Choose how many players have to be in bed, then watch the night fly by."
+  },
+  {
+    "id": "barter",
+    "name": "Barter",
+    "place": "upcoming",
+    "type": "Survival",
+    "loader": "NeoForge",
+    "minecraft": ["1.21.1"],
+    "line": "Villagers talk to you now. Haggle, take on quests, and pay with coins and bills."
+  },
+  {
+    "id": "polaris",
+    "name": "Polaris",
+    "place": "upcoming",
+    "type": "Together",
+    "loader": "NeoForge",
+    "minecraft": ["1.21.1", "26.3"],
+    "line": "A 3D map of the world around you, made of the real blocks."
+  },
+  {
+    "id": "homestead",
+    "name": "Homestead",
+    "place": "upcoming",
+    "type": "Together",
+    "loader": "NeoForge",
+    "minecraft": ["1.21.1", "26.3"],
+    "line": "Land that’s yours, teams that share it, and everybody’s homes on the map."
+  },
+  {
+    "id": "olympus",
+    "name": "Olympus",
+    "place": "upcoming",
+    "type": "Together",
+    "loader": "NeoForge",
+    "minecraft": ["1.21.1", "26.3"],
+    "line": "Watch your world from a browser, and play god in it."
+  },
+  {
+    "id": "sherpa",
+    "name": "Sherpa",
+    "place": "upcoming",
+    "type": "Together",
+    "loader": "NeoForge",
+    "minecraft": ["1.21.1"],
+    "line": "One world for the whole house. The strongest PC runs it, and it moves by itself."
+  }
+]

@@ -5,4 +5,5 @@ dist/
 .wrangler/
 /_plans/
 src/data/gen/
+minecraft/src/data/gen/
 src/assets/mods/

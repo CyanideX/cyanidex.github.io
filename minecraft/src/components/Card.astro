@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import Tags from './Tags.astro';
+import { compact, date, href, LABEL, pageOf, type Mod } from '../lib/data';
+
+interface Props { mod: Mod; button?: boolean; wide?: boolean; hidden?: boolean }
+const { mod: m, button, wide, hidden } = Astro.props;
+const Tag = button ? 'button' : 'a';
+const attrs = button
+  ? {
+      type: 'button' as const, hidden, 'aria-pressed': 'false' as const, 'data-id': m.id, 'data-type': m.type, 'data-loader': m.loader,
+      'data-minecraft': m.minecraft.join(' '), 'data-downloads': m.downloads, 'data-updated': m.updated ?? '', 'data-name': m.name
+    }
+  : { href: href(`${pageOf(m)}/#${m.id}`) };
+const when = m.state === 'soon' ? 'In the works' : m.state === 'new' ? `Released ${date(m.released!)}` : `Updated ${date(m.updated!)}`;
+---
+<Tag {...attrs} class="mod cut" data-s={m.state}>
+  <span class="im">
+    <Image src={m.art} alt="" widths={[420, 640, 860, 1280]} sizes={wide ? '(min-width: 861px) 820px, 100vw' : '(min-width: 1081px) 410px, (min-width: 621px) 50vw, 100vw'} quality={84} />
+    {m.state && <span class="st">{LABEL[m.state]}</span>}
+  </span>
+  <span class="bd">
+    <span class="hd"><span class="nm">{m.name}</span>{m.state !== 'soon' && m.version && <span class="ver">v{m.version}</span>}</span>
+    <span class="sm">{m.line}</span>
+    <Tags mod={m} />
+    <span class="ft"><span>{when}</span>{m.downloads > 0 && <b>{compact(m.downloads)}</b>}</span>
+  </span>
+</Tag>

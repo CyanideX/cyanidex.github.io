@@ -1,0 +1,11 @@
+---
+import { href, PAGES, site, type PageKey } from '../lib/data';
+
+interface Props { active?: PageKey; over?: boolean }
+const { active, over } = Astro.props;
+---
+<nav class:list={['top', over && 'over']} aria-label="Main">
+  <a class="mark" href={href()}>CYANIDEX</a>
+  {PAGES.map((p) => <a href={href(`${p.key}/`)} aria-current={p.key === active ? 'page' : undefined}>{p.label}</a>)}
+  <a class="x" data-t="Cyberpunk" href={site.cyberpunk}><span>Cyberpunk</span></a>
+</nav>

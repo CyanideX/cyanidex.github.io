@@ -3,15 +3,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "fetch": "node scripts/fetch.mjs",
+    "fetch": "node scripts/fetch.mjs && node minecraft/scripts/fetch.mjs",
     "dev": "astro dev",
     "admin": "node src/admin/start.mjs",
-    "build": "astro build",
+    "build": "astro build && npm run minecraft:build",
+    "minecraft:dev": "cd minecraft && astro dev",
+    "minecraft:build": "cd minecraft && astro build",
     "publish": "node scripts/publish.mjs",
     "poll:dev": "npx wrangler@4 dev --config poll/wrangler.jsonc --port 8787 --var SITE:http://localhost:4321",
     "poll:deploy": "node scripts/poll.mjs",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check && cd minecraft && astro check"
   },
   "dependencies": {
     "@fontsource-variable/montserrat": "^5.3.1",
