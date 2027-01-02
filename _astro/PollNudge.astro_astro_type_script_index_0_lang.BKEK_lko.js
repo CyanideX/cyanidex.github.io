@@ -1,0 +1,1 @@
+import{n as e,t}from"./ballot.C50mbkOU.js";var n=document.getElementById(`nudge`),r=t(n.dataset.poll);n.hidden=!!r.vote||!!r.hide,document.getElementById(`nudge-x`).addEventListener(`click`,()=>{e({...r,hide:!0}),n.hidden=!0});

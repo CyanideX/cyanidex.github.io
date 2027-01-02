@@ -1,0 +1,1 @@
+var e=`cx-poll`;function t(t){try{let n=JSON.parse(localStorage.getItem(e)??`null`);if(n?.poll===t)return n}catch{}return{poll:t,browser:crypto.randomUUID()}}function n(t){try{localStorage.setItem(e,JSON.stringify(t))}catch{}}export{n,t};
